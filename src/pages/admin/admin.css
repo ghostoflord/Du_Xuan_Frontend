@@ -1,0 +1,109 @@
+.dx-admin-login {
+	min-height: 100svh;
+	display: grid;
+	place-items: center;
+	padding: 1.5rem;
+	background:
+		radial-gradient(circle at 16% 18%, rgb(244 199 195 / 70%), transparent 24%),
+		radial-gradient(circle at 84% 12%, rgb(212 160 23 / 22%), transparent 22%),
+		radial-gradient(circle at 78% 86%, rgb(180 35 24 / 12%), transparent 26%),
+		linear-gradient(180deg, #8d1c1c 0%, #f7ecdc 46%, #f4e4cf 100%);
+}
+
+.dx-admin-login .dx-auth--admin {
+	width: min(440px, 100%);
+	margin: 0;
+	padding: 1.7rem 1.5rem 1.45rem;
+	background: rgb(255 250 243 / 94%);
+	border: 1px solid rgb(212 160 23 / 28%);
+	border-radius: 24px;
+	box-shadow: 0 24px 50px rgb(90 16 16 / 18%);
+	animation: dx-rise-in 280ms ease;
+}
+
+.dx-admin-login__eyebrow {
+	color: #b42318;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	font-size: 0.78rem;
+}
+
+.dx-admin-login h1 {
+	color: #6f1b16;
+	font-size: clamp(1.55rem, 4vw, 2rem);
+	line-height: 1.25;
+}
+
+.dx-admin-login__lead {
+	color: #7a5648;
+	line-height: 1.5;
+}
+
+.dx-admin-login .dx-button--primary {
+	background: linear-gradient(180deg, #d6453d, #b42318);
+	box-shadow: 0 8px 18px rgb(180 35 24 / 22%);
+}
+
+.dx-admin-login a {
+	color: #8d1c1c;
+	font-weight: 600;
+}
+
+.dx-dashboard {
+	display: grid;
+	gap: 0.9rem;
+}
+
+.dx-dashboard__eyebrow {
+	color: #b42318;
+	font-weight: 700;
+}
+
+.dx-dashboard__lead {
+	max-width: 42rem;
+	color: #7a5648;
+	line-height: 1.55;
+}
+
+.dx-dashboard__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+	margin-top: 0.4rem;
+}
+
+.dx-dashboard__card {
+	display: grid;
+	gap: 0.4rem;
+	padding: 1.2rem 1.15rem;
+	border-radius: 20px;
+	text-decoration: none;
+	background: rgb(255 250 243 / 92%);
+	border: 1px solid rgb(212 160 23 / 24%);
+	box-shadow: 0 10px 24px rgb(80 28 18 / 8%);
+	transition:
+		transform var(--dx-ease),
+		box-shadow var(--dx-ease);
+}
+
+.dx-dashboard__card span {
+	color: #b42318;
+	font-weight: 700;
+}
+
+.dx-dashboard__card strong {
+	color: #3b241c;
+	font-size: 1.02rem;
+}
+
+.dx-dashboard__card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 16px 28px rgb(80 28 18 / 12%);
+}
+
+@media (max-width: 768px) {
+	.dx-dashboard__grid {
+		grid-template-columns: 1fr;
+	}
+}

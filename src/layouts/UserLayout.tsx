@@ -1,8 +1,18 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { appConfig } from '../app/config'
+import { Button } from '../components/common/Button'
+import { useAuth } from '../features/auth/useAuth'
 import './layouts.css'
 
 export function UserLayout() {
+	const { user, isAdmin, logout } = useAuth()
+	const navigate = useNavigate()
+
+	async function handleLogout() {
+		await logout()
+		navigate('/')
+	}
+
 	return (
 		<div className="dx-shell">
 			<header className="dx-header">
@@ -11,7 +21,20 @@ export function UserLayout() {
 				</NavLink>
 				<nav className="dx-nav">
 					<NavLink to="/">Trang chủ</NavLink>
-					<NavLink to="/admin">Quản trị</NavLink>
+					{user ? (
+						<>
+							<NavLink to="/profile">{user.fullName}</NavLink>
+							{isAdmin && <NavLink to="/admin">Quản trị</NavLink>}
+							<Button type="button" variant="secondary" onClick={() => void handleLogout()}>
+								Đăng xuất
+							</Button>
+						</>
+					) : (
+						<>
+							<NavLink to="/login">Đăng nhập</NavLink>
+							<NavLink to="/register">Đăng ký</NavLink>
+						</>
+					)}
 				</nav>
 			</header>
 			<main className="dx-main">
