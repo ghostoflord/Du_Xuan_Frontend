@@ -16,6 +16,7 @@ export class ApiClientError extends Error {
 export async function apiRequest<T>(path: string, init?: RequestInit): Promise<ApiResponse<T>> {
 	const response = await fetch(`${appConfig.apiBaseUrl}${path}`, {
 		...init,
+		credentials: 'include',
 		headers: {
 			'Content-Type': 'application/json',
 			...(init?.headers ?? {}),

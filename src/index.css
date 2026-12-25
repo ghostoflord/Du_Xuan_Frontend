@@ -5,8 +5,14 @@
 	--dx-color-muted: #5f6b64;
 	--dx-color-primary: #1f6b4a;
 	--dx-color-border: #e2d8c8;
-	--dx-radius-sm: 8px;
-	--dx-radius-md: 14px;
+	--dx-color-gold: #d4a017;
+	--dx-color-lacquer: #b42318;
+	--dx-color-lacquer-deep: #7a1414;
+	--dx-color-blossom: #f4c7c3;
+	--dx-radius-sm: 12px;
+	--dx-radius-md: 18px;
+	--dx-shadow-soft: 0 12px 32px rgb(80 28 18 / 10%);
+	--dx-ease: 180ms ease;
 	--dx-font: "Be Vietnam Pro", "Segoe UI", sans-serif;
 	font-family: var(--dx-font);
 	color: var(--dx-color-text);
@@ -29,4 +35,14 @@ p {
 
 a {
 	color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 }
