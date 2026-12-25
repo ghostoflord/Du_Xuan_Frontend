@@ -1,0 +1,22 @@
+.dx-home {
+	display: grid;
+	gap: 1rem;
+}
+
+.dx-home__eyebrow {
+	color: var(--dx-color-primary);
+	font-weight: 600;
+}
+
+.dx-home__card {
+	display: grid;
+	gap: 0.75rem;
+	padding: 1.25rem;
+	background: var(--dx-color-surface);
+	border: 1px solid var(--dx-color-border);
+	border-radius: var(--dx-radius-md);
+}
+
+.dx-home__error {
+	color: #9b2c2c;
+}

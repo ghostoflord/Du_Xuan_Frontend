@@ -1,0 +1,32 @@
+.dx-button {
+	border: 0;
+	border-radius: var(--dx-radius-sm);
+	padding: 0.65rem 1rem;
+	font: inherit;
+	cursor: pointer;
+}
+
+.dx-button--primary {
+	background: var(--dx-color-primary);
+	color: #fff;
+}
+
+.dx-button--secondary {
+	background: var(--dx-color-surface);
+	color: var(--dx-color-text);
+	border: 1px solid var(--dx-color-border);
+}
+
+.dx-field {
+	display: grid;
+	gap: 0.35rem;
+	text-align: left;
+}
+
+.dx-input {
+	border: 1px solid var(--dx-color-border);
+	border-radius: var(--dx-radius-sm);
+	padding: 0.65rem 0.75rem;
+	font: inherit;
+	background: #fff;
+}
