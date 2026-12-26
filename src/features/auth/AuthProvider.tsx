@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { getCurrentUser, login as loginRequest, logout as logoutRequest, register as registerRequest } from '../../services/authService'
 import type { UserProfile } from '../../types/user'
+import { SESSION_EXPIRED_EVENT } from '../../utils/sessionEvents'
 import { AuthContext, type AuthContextValue } from './useAuth'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -39,6 +40,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 		return () => {
 			cancelled = true
 		}
+	}, [])
+
+	useEffect(() => {
+		function handleSessionExpired() {
+			setUser(null)
+		}
+
+		window.addEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired)
+		return () => window.removeEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired)
 	}, [])
 
 	const value = useMemo<AuthContextValue>(

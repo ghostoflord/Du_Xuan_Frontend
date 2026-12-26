@@ -1,75 +1,43 @@
-# React + TypeScript + Vite
+# Du Xuân Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Giao diện User và Admin cho nền tảng Du Xuân. React + TypeScript + Vite.
 
-Currently, two official plugins are available:
+## Chạy local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Backend cần chạy trước tại `http://localhost:8080`.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```powershell
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+- User: `http://localhost:5173`
+- Admin: `http://localhost:5173/admin/login`
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Biến môi trường tùy chọn: `VITE_API_BASE_URL` (mặc định `http://localhost:8080`).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tài khoản kiểm thử
 
-```
+- Admin: `admin@duxuan.vn` / `Admin@123456`
+- User: đăng ký tại `/register`
+
+JWT nằm trong cookie httpOnly. Frontend luôn gửi `credentials: 'include'`. Khi API trả 401 (trừ login/register/`/me`), phiên bị xóa và route guard đưa về trang đăng nhập.
+
+## Luồng Giai đoạn 1
+
+- User: đăng ký, đăng nhập, hồ sơ, đăng xuất
+- Admin: đăng nhập, danh sách User, tìm kiếm/lọc, xem/sửa, khóa/mở khóa
+
+## Luồng Giai đoạn 2
+
+- Admin: `/admin/provinces` thêm/sửa/ẩn tỉnh thành; `/admin/categories` thêm/sửa/xóa danh mục và slug
+- User/khách: `/explore` lọc tỉnh/thành và danh mục từ API, empty state khi chưa có địa điểm
+
+Phạm vi địa lý chưa chốt nên frontend không seed sẵn danh sách tỉnh. Năm danh mục đề xuất được Backend seed khi chạy Flyway.
+
+## Quyết định đã chốt
+
+- Cookie httpOnly cho JWT
+- Avatar chỉ nhập URL
+- Role `USER` / `ADMIN`
+- Không đổi mật khẩu trong MVP

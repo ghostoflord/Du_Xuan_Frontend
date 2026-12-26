@@ -4,6 +4,7 @@ import { ConfirmDialog } from '../../components/common/ConfirmDialog'
 import { Input } from '../../components/common/Input'
 import { Modal } from '../../components/common/Modal'
 import { Select } from '../../components/common/Select'
+import { useToast } from '../../features/toast/useToast'
 import { getAdminUser, getAdminUsers, updateAdminUser, updateAdminUserStatus } from '../../services/adminUserService'
 import type { UserProfile, UserStatus } from '../../types/user'
 import './users.css'
@@ -19,7 +20,7 @@ export function UsersPage() {
 	const [totalPages, setTotalPages] = useState(0)
 	const [state, setState] = useState<LoadState>('loading')
 	const [error, setError] = useState('')
-	const [message, setMessage] = useState('')
+	const toast = useToast()
 	const [viewUser, setViewUser] = useState<UserProfile | null>(null)
 	const [editUser, setEditUser] = useState<UserProfile | null>(null)
 	const [editFullName, setEditFullName] = useState('')
@@ -90,7 +91,6 @@ export function UsersPage() {
 	async function handleEditSubmit(event: FormEvent) {
 		event.preventDefault()
 		if (!editUser) return
-		setMessage('')
 		setError('')
 		try {
 			const response = await updateAdminUser(editUser.id, {
@@ -98,26 +98,25 @@ export function UsersPage() {
 				phone: editPhone,
 				avatarUrl: editAvatarUrl,
 			})
-			setMessage(response.message)
+			toast.success(response.message)
 			setEditUser(null)
 			await loadUsers(page)
 		} catch (err) {
-			setError(err instanceof Error ? err.message : 'Cập nhật thất bại')
+			toast.error(err instanceof Error ? err.message : 'Cập nhật thất bại')
 		}
 	}
 
 	async function confirmStatusChange() {
 		if (!pendingStatusUser) return
 		const nextStatus: UserStatus = pendingStatusUser.status === 'ACTIVE' ? 'BLOCKED' : 'ACTIVE'
-		setMessage('')
 		setError('')
 		try {
 			const response = await updateAdminUserStatus(pendingStatusUser.id, nextStatus)
-			setMessage(response.message)
+			toast.success(response.message)
 			setPendingStatusUser(null)
 			await loadUsers(page)
 		} catch (err) {
-			setError(err instanceof Error ? err.message : 'Cập nhật trạng thái thất bại')
+			toast.error(err instanceof Error ? err.message : 'Cập nhật trạng thái thất bại')
 			setPendingStatusUser(null)
 		}
 	}
@@ -140,7 +139,6 @@ export function UsersPage() {
 				<Button type="submit">Lọc</Button>
 			</form>
 
-			{message && <p className="dx-users__success">{message}</p>}
 			{error && <p className="dx-users__error">{error}</p>}
 			{state === 'loading' && <p className="dx-users__state">Đang tải danh sách...</p>}
 			{state === 'success' && users.length === 0 && <p className="dx-users__state">Không có người dùng phù hợp.</p>}

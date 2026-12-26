@@ -107,6 +107,11 @@
 	box-shadow: 0 0 0 4px rgb(212 160 23 / 16%);
 }
 
+.dx-textarea {
+	min-height: 6.5rem;
+	resize: vertical;
+}
+
 .dx-select {
 	position: relative;
 }

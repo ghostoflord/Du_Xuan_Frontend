@@ -1,0 +1,84 @@
+.dx-toast-stack {
+	position: fixed;
+	top: 1rem;
+	right: 1rem;
+	z-index: 80;
+	display: grid;
+	gap: 0.65rem;
+	width: min(360px, calc(100vw - 2rem));
+	pointer-events: none;
+}
+
+.dx-toast {
+	pointer-events: auto;
+	display: flex;
+	align-items: flex-start;
+	gap: 0.7rem;
+	padding: 0.85rem 0.9rem 0.85rem 1rem;
+	border-radius: 16px;
+	border: 1px solid transparent;
+	box-shadow: 0 16px 32px rgb(80 28 18 / 16%);
+	animation: dx-toast-in 220ms ease;
+}
+
+.dx-toast p {
+	flex: 1;
+	margin: 0;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.dx-toast--success {
+	background: #eef8f2;
+	border-color: rgb(31 107 74 / 22%);
+	color: #1f6b4a;
+}
+
+.dx-toast--error {
+	background: #fdecea;
+	border-color: rgb(180 35 24 / 22%);
+	color: #9b2c2c;
+}
+
+.dx-toast__close {
+	flex: 0 0 auto;
+	width: 28px;
+	height: 28px;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: inherit;
+	font-size: 1.2rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.dx-toast__close:hover {
+	background: rgb(255 255 255 / 55%);
+}
+
+@keyframes dx-toast-in {
+	from {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (max-width: 768px) {
+	.dx-toast-stack {
+		top: 0.75rem;
+		right: 0.75rem;
+		left: 0.75rem;
+		width: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dx-toast {
+		animation: none;
+	}
+}

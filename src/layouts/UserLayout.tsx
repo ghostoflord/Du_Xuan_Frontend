@@ -21,6 +21,7 @@ export function UserLayout() {
 				</NavLink>
 				<nav className="dx-nav">
 					<NavLink to="/">Trang chủ</NavLink>
+					<NavLink to="/explore">Khám phá</NavLink>
 					{user ? (
 						<>
 							<NavLink to="/profile">{user.fullName}</NavLink>

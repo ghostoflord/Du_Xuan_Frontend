@@ -1,5 +1,6 @@
 import { appConfig } from '../app/config'
 import type { ApiResponse } from '../types/api'
+import { notifySessionExpired, shouldNotifyUnauthorized } from '../utils/sessionEvents'
 
 export class ApiClientError extends Error {
 	status: number
@@ -31,6 +32,9 @@ export async function apiRequest<T>(path: string, init?: RequestInit): Promise<A
 	}
 
 	if (!response.ok || !payload.success) {
+		if (response.status === 401 && shouldNotifyUnauthorized(path)) {
+			notifySessionExpired()
+		}
 		throw new ApiClientError(payload.message || 'Không gọi được API', response.status, payload)
 	}
 
