@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Button } from '../../components/common/Button'
 import { getHealth } from '../../services/healthService'
 import type { HealthStatus } from '../../types/api'
@@ -52,9 +53,12 @@ export function HomePage() {
 
 	return (
 		<section className="dx-home">
-			<p className="dx-home__eyebrow">Giai đoạn 0 · Nền tảng</p>
+			<p className="dx-home__eyebrow">Giai đoạn 2 · Dữ liệu nền</p>
 			<h1>Du Xuân</h1>
-			<p>Khung giao diện User đã sẵn sàng. Các trang khám phá địa điểm sẽ làm ở giai đoạn sau.</p>
+			<p>Chọn tỉnh/thành và danh mục để bắt đầu khám phá. Danh sách địa điểm sẽ mở ở giai đoạn sau.</p>
+			<p>
+				<Link to="/explore">Đi tới trang khám phá</Link>
+			</p>
 
 			<div className="dx-home__card">
 				<h2>Kết nối backend</h2>

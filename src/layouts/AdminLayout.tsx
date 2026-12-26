@@ -92,6 +92,8 @@ export function AdminLayout() {
 						Dashboard
 					</NavLink>
 					<NavLink to="/admin/users">Người dùng</NavLink>
+					<NavLink to="/admin/provinces">Tỉnh/thành</NavLink>
+					<NavLink to="/admin/categories">Danh mục</NavLink>
 					<NavLink to="/">Về trang User</NavLink>
 				</nav>
 			</aside>
