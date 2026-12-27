@@ -1,51 +1,28 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Button } from '../../components/common/Button'
-import { getHealth } from '../../services/healthService'
-import type { HealthStatus } from '../../types/api'
+import { getPublicDestinations } from '../../services/destinationService'
+import type { DestinationSummary } from '../../types/destination'
+import { resolveMediaUrl } from '../../utils/media'
 import './home.css'
-
-type LoadState = 'loading' | 'success' | 'error'
+import './explore.css'
 
 export function HomePage() {
-	const [state, setState] = useState<LoadState>('loading')
-	const [health, setHealth] = useState<HealthStatus | null>(null)
-	const [errorMessage, setErrorMessage] = useState('')
-
-	async function loadHealth() {
-		setState('loading')
-		setErrorMessage('')
-		try {
-			const response = await getHealth()
-			setHealth(response.data ?? null)
-			setState('success')
-		} catch (error) {
-			setHealth(null)
-			setErrorMessage(error instanceof Error ? error.message : 'Không kết nối được backend')
-			setState('error')
-		}
-	}
+	const [items, setItems] = useState<DestinationSummary[]>([])
+	const [error, setError] = useState('')
+	const [loading, setLoading] = useState(true)
 
 	useEffect(() => {
 		let cancelled = false
-
-		getHealth()
+		getPublicDestinations({ page: 1, size: 6 })
 			.then((response) => {
-				if (cancelled) {
-					return
-				}
-				setHealth(response.data ?? null)
-				setState('success')
+				if (!cancelled) setItems(response.data?.items ?? [])
 			})
-			.catch((error: unknown) => {
-				if (cancelled) {
-					return
-				}
-				setHealth(null)
-				setErrorMessage(error instanceof Error ? error.message : 'Không kết nối được backend')
-				setState('error')
+			.catch((err: unknown) => {
+				if (!cancelled) setError(err instanceof Error ? err.message : 'Không tải được địa điểm nổi bật')
 			})
-
+			.finally(() => {
+				if (!cancelled) setLoading(false)
+			})
 		return () => {
 			cancelled = true
 		}
@@ -53,26 +30,31 @@ export function HomePage() {
 
 	return (
 		<section className="dx-home">
-			<p className="dx-home__eyebrow">Giai đoạn 2 · Dữ liệu nền</p>
+			<p className="dx-home__eyebrow">Giai đoạn 3 · Địa điểm</p>
 			<h1>Du Xuân</h1>
-			<p>Chọn tỉnh/thành và danh mục để bắt đầu khám phá. Danh sách địa điểm sẽ mở ở giai đoạn sau.</p>
+			<p>Khám phá địa điểm miền Bắc đã được công bố. Tìm kiếm và lọc thêm ở trang khám phá.</p>
 			<p>
 				<Link to="/explore">Đi tới trang khám phá</Link>
 			</p>
 
-			<div className="dx-home__card">
-				<h2>Kết nối backend</h2>
-				{state === 'loading' && <p>Đang kiểm tra API...</p>}
-				{state === 'error' && <p className="dx-home__error">{errorMessage}</p>}
-				{state === 'success' && health && (
-					<p>
-						API: {health.status} · Database: {health.database}
-					</p>
-				)}
-				<Button type="button" onClick={() => void loadHealth()}>
-					Kiểm tra lại
-				</Button>
-			</div>
+			{loading && <p>Đang tải địa điểm...</p>}
+			{error && <p className="dx-home__error">{error}</p>}
+			{!loading && !error && items.length === 0 && <p>Chưa có địa điểm công bố.</p>}
+			{items.length > 0 && (
+				<div className="dx-explore__grid">
+					{items.map((item) => (
+						<Link key={item.id} to={`/destinations/${item.id}`} className="dx-explore__card">
+							{item.thumbnailUrl ? (
+								<img src={resolveMediaUrl(item.thumbnailUrl)} alt={item.name} />
+							) : (
+								<div className="dx-explore__placeholder">Chưa có ảnh</div>
+							)}
+							<strong>{item.name}</strong>
+							<span>{item.provinceName}</span>
+						</Link>
+					))}
+				</div>
+			)}
 		</section>
 	)
 }

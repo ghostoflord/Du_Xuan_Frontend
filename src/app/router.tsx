@@ -6,8 +6,11 @@ import { UserLayout } from '../layouts/UserLayout'
 import { AdminLoginPage } from '../pages/admin/AdminLoginPage'
 import { CategoriesPage } from '../pages/admin/CategoriesPage'
 import { DashboardPage } from '../pages/admin/DashboardPage'
+import { DestinationFormPage } from '../pages/admin/DestinationFormPage'
+import { DestinationsPage } from '../pages/admin/DestinationsPage'
 import { ProvincesPage } from '../pages/admin/ProvincesPage'
 import { UsersPage } from '../pages/admin/UsersPage'
+import { DestinationDetailPage } from '../pages/user/DestinationDetailPage'
 import { ExplorePage } from '../pages/user/ExplorePage'
 import { HomePage } from '../pages/user/HomePage'
 import { LoginPage } from '../pages/user/LoginPage'
@@ -21,6 +24,7 @@ export const router = createBrowserRouter([
 		children: [
 			{ index: true, element: <HomePage /> },
 			{ path: 'explore', element: <ExplorePage /> },
+			{ path: 'destinations/:id', element: <DestinationDetailPage /> },
 			{ path: 'login', element: <LoginPage /> },
 			{ path: 'register', element: <RegisterPage /> },
 			{
@@ -46,6 +50,9 @@ export const router = createBrowserRouter([
 			{ path: 'users', element: <UsersPage /> },
 			{ path: 'provinces', element: <ProvincesPage /> },
 			{ path: 'categories', element: <CategoriesPage /> },
+			{ path: 'destinations', element: <DestinationsPage /> },
+			{ path: 'destinations/new', element: <DestinationFormPage /> },
+			{ path: 'destinations/:id', element: <DestinationFormPage /> },
 		],
 	},
 ])
