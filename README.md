@@ -31,9 +31,13 @@ JWT nằm trong cookie httpOnly. Frontend luôn gửi `credentials: 'include'`. 
 ## Luồng Giai đoạn 2
 
 - Admin: `/admin/provinces` thêm/sửa/ẩn tỉnh thành; `/admin/categories` thêm/sửa/xóa danh mục và slug
-- User/khách: `/explore` lọc tỉnh/thành và danh mục từ API, empty state khi chưa có địa điểm
+- User/khách: `/explore` lọc tỉnh/thành và danh mục từ API
 
-Phạm vi địa lý chưa chốt nên frontend không seed sẵn danh sách tỉnh. Năm danh mục đề xuất được Backend seed khi chạy Flyway.
+## Luồng Giai đoạn 3
+
+- Admin: `/admin/destinations` lọc, tạo/sửa, upload ảnh local, xuất bản hoặc ẩn
+- User/khách: trang chủ, `/explore` danh sách card, `/destinations/:id` chi tiết và bản đồ Leaflet
+- Khách chỉ thấy địa điểm `PUBLISHED`
 
 ## Quyết định đã chốt
 
@@ -41,3 +45,6 @@ Phạm vi địa lý chưa chốt nên frontend không seed sẵn danh sách t�
 - Avatar chỉ nhập URL
 - Role `USER` / `ADMIN`
 - Không đổi mật khẩu trong MVP
+- Phạm vi dữ liệu mẫu: miền Bắc
+- Chỉ Admin đăng địa điểm
+- Ảnh địa điểm upload local, tối đa 5MB

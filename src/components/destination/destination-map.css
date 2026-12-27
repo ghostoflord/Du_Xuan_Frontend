@@ -1,0 +1,6 @@
+.dx-destination-map {
+	height: 280px;
+	border-radius: 18px;
+	overflow: hidden;
+	border: 1px solid var(--dx-color-border);
+}

@@ -4,10 +4,10 @@ import './admin.css'
 export function DashboardPage() {
 	return (
 		<section className="dx-dashboard">
-			<p className="dx-dashboard__eyebrow">Giai đoạn 2 · Dữ liệu nền</p>
+			<p className="dx-dashboard__eyebrow">Giai đoạn 3 · Địa điểm</p>
 			<h1>Dashboard quản trị</h1>
 			<p className="dx-dashboard__lead">
-				Quản lý người dùng, tỉnh/thành và danh mục. Địa điểm sẽ làm ở giai đoạn sau.
+				Quản lý người dùng, tỉnh/thành, danh mục và địa điểm.
 			</p>
 			<div className="dx-dashboard__grid">
 				<Link to="/admin/users" className="dx-dashboard__card">
@@ -21,6 +21,10 @@ export function DashboardPage() {
 				<Link to="/admin/categories" className="dx-dashboard__card">
 					<span>Danh mục</span>
 					<strong>Quản lý tên và slug</strong>
+				</Link>
+				<Link to="/admin/destinations" className="dx-dashboard__card">
+					<span>Địa điểm</span>
+					<strong>Biên tập, ảnh và xuất bản</strong>
 				</Link>
 				<Link to="/" className="dx-dashboard__card">
 					<span>Trang User</span>
