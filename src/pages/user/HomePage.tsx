@@ -30,13 +30,15 @@ export function HomePage() {
 
 	return (
 		<section className="dx-home">
-			<p className="dx-home__eyebrow">Giai đoạn 4 · Địa điểm và lễ hội</p>
+			<p className="dx-home__eyebrow">Giai đoạn 5 · Địa điểm, lễ hội và lịch trình</p>
 			<h1>Du Xuân</h1>
 			<p>Khám phá địa điểm miền Bắc và lễ hội đã được công bố. Tìm kiếm và lọc thêm ở trang khám phá.</p>
 			<p>
 				<Link to="/explore">Đi tới trang khám phá</Link>
 				{' · '}
 				<Link to="/festivals">Xem lễ hội</Link>
+				{' · '}
+				<Link to="/itineraries">Lịch trình của tôi</Link>
 			</p>
 
 			{loading && <p>Đang tải địa điểm...</p>}

@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../components/common/Button'
+import { AddToItinerary } from '../../features/itineraries/AddToItinerary'
 import { Input } from '../../components/common/Input'
 import { Select } from '../../components/common/Select'
 import { getPublicCategories, getPublicProvinces } from '../../services/catalogService'
@@ -111,16 +112,19 @@ export function ExplorePage() {
 			{state === 'success' && items.length > 0 && (
 				<div className="dx-explore__grid">
 					{items.map((item) => (
-						<Link key={item.id} to={`/destinations/${item.id}`} className="dx-explore__card">
-							{item.thumbnailUrl ? (
-								<img src={resolveMediaUrl(item.thumbnailUrl)} alt={item.name} />
-							) : (
-								<div className="dx-explore__placeholder">Chưa có ảnh</div>
-							)}
-							<strong>{item.name}</strong>
-							<span>{item.provinceName}</span>
-							<span>{item.categoryNames.join(', ')}</span>
-						</Link>
+						<article key={item.id} className="dx-explore__card dx-explore__card--itinerary">
+							<Link to={`/destinations/${item.id}`} className="dx-explore__card-link">
+								{item.thumbnailUrl ? (
+									<img src={resolveMediaUrl(item.thumbnailUrl)} alt={item.name} />
+								) : (
+									<div className="dx-explore__placeholder">Chưa có ảnh</div>
+								)}
+								<strong>{item.name}</strong>
+								<span>{item.provinceName}</span>
+								<span>{item.categoryNames.join(', ')}</span>
+							</Link>
+							<AddToItinerary destinationId={item.id} destinationName={item.name} />
+						</article>
 					))}
 				</div>
 			)}

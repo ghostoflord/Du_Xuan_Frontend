@@ -25,6 +25,7 @@ export function UserLayout() {
 					<NavLink to="/festivals">Lễ hội</NavLink>
 					{user ? (
 						<>
+							<NavLink to="/itineraries">Lịch trình của tôi</NavLink>
 							<NavLink to="/profile">{user.fullName}</NavLink>
 							{isAdmin && <NavLink to="/admin">Quản trị</NavLink>}
 							<Button type="button" variant="secondary" onClick={() => void handleLogout()}>
