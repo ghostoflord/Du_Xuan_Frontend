@@ -39,6 +39,12 @@ JWT nằm trong cookie httpOnly. Frontend luôn gửi `credentials: 'include'`. 
 - User/khách: trang chủ, `/explore` danh sách card, `/destinations/:id` chi tiết và bản đồ Leaflet
 - Khách chỉ thấy địa điểm `PUBLISHED`
 
+## Luồng Giai đoạn 4
+
+- Admin: `/admin/festivals` lọc, tạo/sửa, chọn nhiều địa điểm, upload một ảnh local, xuất bản hoặc ẩn
+- User/khách: `/festivals` danh sách card, `/festivals/:id` chi tiết, thời gian, ảnh và liên kết tới địa điểm
+- Khách chỉ thấy lễ hội `PUBLISHED`. Ẩn lễ hội dùng trạng thái `CANCELLED`.
+
 ## Quyết định đã chốt
 
 - Cookie httpOnly cho JWT
@@ -48,3 +54,5 @@ JWT nằm trong cookie httpOnly. Frontend luôn gửi `credentials: 'include'`. 
 - Phạm vi dữ liệu mẫu: miền Bắc
 - Chỉ Admin đăng địa điểm
 - Ảnh địa điểm upload local, tối đa 5MB
+- Lễ hội MVP: một khoảng `start_date`/`end_date`, chưa có `festival_occurrences`
+- Ảnh lễ hội upload local, mỗi lễ hội một `image_url`

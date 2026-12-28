@@ -1,0 +1,75 @@
+.dx-festival-form {
+	display: grid;
+	gap: 1rem;
+}
+
+.dx-festival-form__toolbar {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.75rem;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.dx-festival-form__grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.85rem;
+	padding: 1rem;
+	background: rgb(255 250 243 / 94%);
+	border: 1px solid rgb(212 160 23 / 22%);
+	border-radius: 20px;
+}
+
+.dx-festival-form__full {
+	grid-column: 1 / -1;
+}
+
+.dx-festival-form__destinations {
+	display: grid;
+	gap: 0.55rem;
+	border: 0;
+	padding: 0;
+}
+
+.dx-festival-form__destinations label {
+	display: flex;
+	gap: 0.4rem;
+	align-items: center;
+}
+
+.dx-festival-form__preview,
+.dx-festival-form__status,
+.dx-festival-form__image {
+	display: grid;
+	gap: 0.75rem;
+	padding: 1rem;
+	background: rgb(255 250 243 / 94%);
+	border: 1px solid rgb(212 160 23 / 22%);
+	border-radius: 20px;
+}
+
+.dx-festival-form__status-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.dx-festival-form__image img,
+.dx-festival-form__preview img {
+	width: min(100%, 420px);
+	height: 220px;
+	object-fit: cover;
+	border-radius: 16px;
+}
+
+.dx-festival-filters {
+	grid-template-columns: 2fr 1fr auto;
+}
+
+@media (max-width: 768px) {
+	.dx-festival-form__grid,
+	.dx-festival-filters {
+		grid-template-columns: 1fr;
+	}
+}
