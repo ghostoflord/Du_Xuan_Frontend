@@ -8,10 +8,14 @@ import { CategoriesPage } from '../pages/admin/CategoriesPage'
 import { DashboardPage } from '../pages/admin/DashboardPage'
 import { DestinationFormPage } from '../pages/admin/DestinationFormPage'
 import { DestinationsPage } from '../pages/admin/DestinationsPage'
+import { FestivalFormPage } from '../pages/admin/FestivalFormPage'
+import { FestivalsPage as AdminFestivalsPage } from '../pages/admin/FestivalsPage'
 import { ProvincesPage } from '../pages/admin/ProvincesPage'
 import { UsersPage } from '../pages/admin/UsersPage'
 import { DestinationDetailPage } from '../pages/user/DestinationDetailPage'
 import { ExplorePage } from '../pages/user/ExplorePage'
+import { FestivalDetailPage } from '../pages/user/FestivalDetailPage'
+import { FestivalsPage } from '../pages/user/FestivalsPage'
 import { HomePage } from '../pages/user/HomePage'
 import { LoginPage } from '../pages/user/LoginPage'
 import { ProfilePage } from '../pages/user/ProfilePage'
@@ -25,6 +29,8 @@ export const router = createBrowserRouter([
 			{ index: true, element: <HomePage /> },
 			{ path: 'explore', element: <ExplorePage /> },
 			{ path: 'destinations/:id', element: <DestinationDetailPage /> },
+			{ path: 'festivals', element: <FestivalsPage /> },
+			{ path: 'festivals/:id', element: <FestivalDetailPage /> },
 			{ path: 'login', element: <LoginPage /> },
 			{ path: 'register', element: <RegisterPage /> },
 			{
@@ -53,6 +59,9 @@ export const router = createBrowserRouter([
 			{ path: 'destinations', element: <DestinationsPage /> },
 			{ path: 'destinations/new', element: <DestinationFormPage /> },
 			{ path: 'destinations/:id', element: <DestinationFormPage /> },
+			{ path: 'festivals', element: <AdminFestivalsPage /> },
+			{ path: 'festivals/new', element: <FestivalFormPage /> },
+			{ path: 'festivals/:id', element: <FestivalFormPage /> },
 		],
 	},
 ])

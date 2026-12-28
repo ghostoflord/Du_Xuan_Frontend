@@ -95,6 +95,7 @@ export function AdminLayout() {
 					<NavLink to="/admin/provinces">Tỉnh/thành</NavLink>
 					<NavLink to="/admin/categories">Danh mục</NavLink>
 					<NavLink to="/admin/destinations">Địa điểm</NavLink>
+					<NavLink to="/admin/festivals">Lễ hội</NavLink>
 					<NavLink to="/">Về trang User</NavLink>
 				</nav>
 			</aside>
