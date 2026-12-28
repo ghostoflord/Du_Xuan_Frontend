@@ -4,7 +4,7 @@ import './admin.css'
 export function DashboardPage() {
 	return (
 		<section className="dx-dashboard">
-			<p className="dx-dashboard__eyebrow">Giai đoạn 4 · Lễ hội</p>
+			<p className="dx-dashboard__eyebrow">Quản trị</p>
 			<h1>Dashboard quản trị</h1>
 			<p className="dx-dashboard__lead">
 				Quản lý người dùng, tỉnh/thành, danh mục, địa điểm và lễ hội.

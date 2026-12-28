@@ -68,7 +68,7 @@ export function MyItinerariesPage() {
 		<section className="dx-trips">
 			<div className="dx-trips__header">
 				<div>
-					<p className="dx-trips__eyebrow">Giai đoạn 5 · Lịch trình cá nhân</p>
+					<p className="dx-trips__eyebrow">Lịch trình cá nhân</p>
 					<h1>Chuyến đi của tôi</h1>
 					<p>Lên kế hoạch tham quan theo từng ngày.</p>
 				</div>

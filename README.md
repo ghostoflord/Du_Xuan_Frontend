@@ -58,6 +58,15 @@ JWT nằm trong cookie httpOnly. Frontend luôn gửi `credentials: 'include'`. 
 - Lưu hoặc bỏ lưu địa điểm tại trang chủ, `/explore` và trang chi tiết địa điểm.
 - `/favorites`: danh sách địa điểm yêu thích có phân trang, yêu cầu đăng nhập.
 
+## Triển khai Giai đoạn 7
+
+Frontend được build thành file tĩnh và phục vụ bằng Nginx. Cấu hình Docker Compose đầy đủ nằm trong `duxuan_backend/compose.yaml`; xem mục triển khai trong README của Backend.
+
+- Bản Docker gọi API cùng domain qua Nginx.
+- `VITE_API_BASE_URL` là biến lúc build. Nếu phục vụ Frontend và Backend ở hai domain khác nhau, đặt biến này khi build.
+- Các trang được tải theo từng route. Đường dẫn không tồn tại hiển thị trang không tìm thấy.
+- GitHub Actions chạy lint, build và tạo Docker image.
+
 ## Quyết định đã chốt
 
 - Cookie httpOnly cho JWT

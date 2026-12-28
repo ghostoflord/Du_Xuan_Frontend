@@ -31,6 +31,23 @@
 	font-weight: 700;
 	color: var(--dx-color-primary);
 	text-decoration: none;
+	white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+	.dx-header {
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+
+	.dx-header .dx-nav {
+		width: 100%;
+		gap: 0.6rem 1rem;
+	}
+
+	.dx-header .dx-nav a {
+		overflow-wrap: anywhere;
+	}
 }
 
 .dx-nav {
