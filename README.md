@@ -51,6 +51,13 @@ JWT nằm trong cookie httpOnly. Frontend luôn gửi `credentials: 'include'`. 
 - Thêm địa điểm vào lịch trình từ `/explore` hoặc trang chi tiết địa điểm.
 - Admin không có màn quản lý lịch trình cá nhân của User.
 
+## Luồng Giai đoạn 6
+
+- `/itineraries/:id`: bản đồ Leaflet/OpenStreetMap các điểm tham quan, lọc theo ngày; điểm chưa có tọa độ vẫn xuất hiện trong danh sách.
+- `/itineraries/:id`: thêm, sửa, xóa khoản chi; lọc theo loại và nhóm; xem tổng dự kiến và thực tế của chuyến đi và từng nhóm.
+- Lưu hoặc bỏ lưu địa điểm tại trang chủ, `/explore` và trang chi tiết địa điểm.
+- `/favorites`: danh sách địa điểm yêu thích có phân trang, yêu cầu đăng nhập.
+
 ## Quyết định đã chốt
 
 - Cookie httpOnly cho JWT

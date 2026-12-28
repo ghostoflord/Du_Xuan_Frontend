@@ -14,6 +14,7 @@ import { ProvincesPage } from '../pages/admin/ProvincesPage'
 import { UsersPage } from '../pages/admin/UsersPage'
 import { DestinationDetailPage } from '../pages/user/DestinationDetailPage'
 import { ExplorePage } from '../pages/user/ExplorePage'
+import { FavoritesPage } from '../pages/user/FavoritesPage'
 import { FestivalDetailPage } from '../pages/user/FestivalDetailPage'
 import { FestivalsPage } from '../pages/user/FestivalsPage'
 import { HomePage } from '../pages/user/HomePage'
@@ -65,6 +66,14 @@ export const router = createBrowserRouter([
 				element: (
 					<RequireAuth>
 						<ItineraryFormPage />
+					</RequireAuth>
+				),
+			},
+			{
+				path: 'favorites',
+				element: (
+					<RequireAuth>
+						<FavoritesPage />
 					</RequireAuth>
 				),
 			},

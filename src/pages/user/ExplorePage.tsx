@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../components/common/Button'
+import { FavoriteButton } from '../../features/favorites/FavoriteButton'
 import { AddToItinerary } from '../../features/itineraries/AddToItinerary'
 import { Input } from '../../components/common/Input'
 import { Select } from '../../components/common/Select'
@@ -123,7 +124,10 @@ export function ExplorePage() {
 								<span>{item.provinceName}</span>
 								<span>{item.categoryNames.join(', ')}</span>
 							</Link>
-							<AddToItinerary destinationId={item.id} destinationName={item.name} />
+							<div className="dx-trips__actions">
+								<AddToItinerary destinationId={item.id} destinationName={item.name} />
+								<FavoriteButton destinationId={item.id} destinationName={item.name} />
+							</div>
 						</article>
 					))}
 				</div>

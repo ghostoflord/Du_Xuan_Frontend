@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { DestinationMap } from '../../components/destination/DestinationMap'
+import { FavoriteButton } from '../../features/favorites/FavoriteButton'
 import { AddToItinerary } from '../../features/itineraries/AddToItinerary'
 import { getPublicDestination } from '../../services/destinationService'
 import type { DestinationDetail } from '../../types/destination'
@@ -49,8 +50,9 @@ export function DestinationDetailPage() {
 			<h1>{detail.name}</h1>
 			<p>{detail.address || 'Chưa có địa chỉ'}</p>
 			<p>{detail.categories.map((item) => item.name).join(' · ') || 'Chưa phân loại'}</p>
-			<div>
+			<div className="dx-trips__actions">
 				<AddToItinerary destinationId={detail.id} destinationName={detail.name} />
+				<FavoriteButton destinationId={detail.id} destinationName={detail.name} />
 			</div>
 
 			{detail.images.length > 0 ? (
@@ -72,7 +74,9 @@ export function DestinationDetailPage() {
 				<p>Giờ tham quan: {detail.openingHours || 'Chưa xác minh'}</p>
 				<p>Giá vé: {detail.ticketPrice == null ? 'Chưa xác minh' : `${detail.ticketPrice.toLocaleString('vi-VN')} đ`}</p>
 			</section>
-			{detail.latitude != null && detail.longitude != null ? (
+			{detail.latitude != null && detail.longitude != null
+				&& Number.isFinite(Number(detail.latitude)) && Number.isFinite(Number(detail.longitude))
+				&& Math.abs(Number(detail.latitude)) <= 90 && Math.abs(Number(detail.longitude)) <= 180 ? (
 				<DestinationMap latitude={detail.latitude} longitude={detail.longitude} label={detail.name} />
 			) : (
 				<p>Chưa có tọa độ để hiển thị bản đồ.</p>

@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { FavoriteButton } from '../../features/favorites/FavoriteButton'
 import { getPublicDestinations } from '../../services/destinationService'
 import type { DestinationSummary } from '../../types/destination'
 import { resolveMediaUrl } from '../../utils/media'
 import './home.css'
 import './explore.css'
+import './itineraries.css'
 
 export function HomePage() {
 	const [items, setItems] = useState<DestinationSummary[]>([])
@@ -30,7 +32,7 @@ export function HomePage() {
 
 	return (
 		<section className="dx-home">
-			<p className="dx-home__eyebrow">Giai đoạn 5 · Địa điểm, lễ hội và lịch trình</p>
+			<p className="dx-home__eyebrow">Giai đoạn 6 · Địa điểm, lễ hội, lịch trình và bản đồ</p>
 			<h1>Du Xuân</h1>
 			<p>Khám phá địa điểm miền Bắc và lễ hội đã được công bố. Tìm kiếm và lọc thêm ở trang khám phá.</p>
 			<p>
@@ -47,15 +49,20 @@ export function HomePage() {
 			{items.length > 0 && (
 				<div className="dx-explore__grid">
 					{items.map((item) => (
-						<Link key={item.id} to={`/destinations/${item.id}`} className="dx-explore__card">
-							{item.thumbnailUrl ? (
-								<img src={resolveMediaUrl(item.thumbnailUrl)} alt={item.name} />
-							) : (
-								<div className="dx-explore__placeholder">Chưa có ảnh</div>
-							)}
-							<strong>{item.name}</strong>
-							<span>{item.provinceName}</span>
-						</Link>
+						<article key={item.id} className="dx-explore__card dx-explore__card--itinerary">
+							<Link to={`/destinations/${item.id}`} className="dx-explore__card-link">
+								{item.thumbnailUrl ? (
+									<img src={resolveMediaUrl(item.thumbnailUrl)} alt={item.name} />
+								) : (
+									<div className="dx-explore__placeholder">Chưa có ảnh</div>
+								)}
+								<strong>{item.name}</strong>
+								<span>{item.provinceName}</span>
+							</Link>
+							<div className="dx-trips__actions">
+								<FavoriteButton destinationId={item.id} destinationName={item.name} />
+							</div>
+						</article>
 					))}
 				</div>
 			)}

@@ -3,6 +3,8 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Button } from '../../components/common/Button'
 import { ConfirmDialog } from '../../components/common/ConfirmDialog'
 import { Input } from '../../components/common/Input'
+import { ItineraryExpenses } from '../../features/expenses/ItineraryExpenses'
+import { ItineraryMap } from '../../features/itineraries/ItineraryMap'
 import { dayIndex, shiftDay } from '../../features/itineraries/days'
 import { ItemEditor } from '../../features/itineraries/ItemEditor'
 import { useToast } from '../../features/toast/useToast'
@@ -170,6 +172,16 @@ function ItineraryDetailContent({ id }: { id: number }) {
 					</div>
 				</div>
 				{trip.description && <p className="dx-trips__text">{trip.description}</p>}
+				<div className="dx-trips__actions">
+					<a href="#itinerary-map" onClick={(event) => {
+						event.preventDefault()
+						document.getElementById('itinerary-map')?.scrollIntoView({ behavior: 'smooth' })
+					}}>Xem bản đồ</a>
+					<a href="#itinerary-expenses" onClick={(event) => {
+						event.preventDefault()
+						document.getElementById('itinerary-expenses')?.scrollIntoView({ behavior: 'smooth' })
+					}}>Xem chi phí</a>
+				</div>
 			</div>
 
 			<div className="dx-trips__panel">
@@ -278,6 +290,9 @@ function ItineraryDetailContent({ id }: { id: number }) {
 				)}
 			</div>
 
+			<ItineraryMap trip={trip} />
+			<ItineraryExpenses trip={trip} selectedDay={day} />
+
 			{(editor || addDestination) && (
 				<ItemEditor
 					itinerary={trip}
@@ -306,7 +321,7 @@ function ItineraryDetailContent({ id }: { id: number }) {
 				title={confirm?.type === 'trip' ? 'Xóa chuyến đi' : 'Xóa điểm tham quan'}
 				message={
 					confirm?.type === 'trip'
-						? `Bạn có chắc muốn xóa chuyến đi "${trip.name}" và tất cả điểm tham quan trong đó?`
+						? `Bạn có chắc muốn xóa chuyến đi "${trip.name}" cùng tất cả điểm tham quan và khoản chi trong đó?`
 						: `Bạn có chắc muốn xóa "${confirm?.item.destinationName ?? ''}" khỏi lịch trình?`
 				}
 				confirmLabel="Xóa"
