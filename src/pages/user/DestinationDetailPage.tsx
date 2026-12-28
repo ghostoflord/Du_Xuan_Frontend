@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { DestinationMap } from '../../components/destination/DestinationMap'
+import { AddToItinerary } from '../../features/itineraries/AddToItinerary'
 import { getPublicDestination } from '../../services/destinationService'
 import type { DestinationDetail } from '../../types/destination'
 import { resolveMediaUrl } from '../../utils/media'
@@ -48,6 +49,9 @@ export function DestinationDetailPage() {
 			<h1>{detail.name}</h1>
 			<p>{detail.address || 'Chưa có địa chỉ'}</p>
 			<p>{detail.categories.map((item) => item.name).join(' · ') || 'Chưa phân loại'}</p>
+			<div>
+				<AddToItinerary destinationId={detail.id} destinationName={detail.name} />
+			</div>
 
 			{detail.images.length > 0 ? (
 				<div className="dx-destination-detail__gallery">

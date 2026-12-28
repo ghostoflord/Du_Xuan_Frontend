@@ -45,6 +45,12 @@ JWT nằm trong cookie httpOnly. Frontend luôn gửi `credentials: 'include'`. 
 - User/khách: `/festivals` danh sách card, `/festivals/:id` chi tiết, thời gian, ảnh và liên kết tới địa điểm
 - Khách chỉ thấy lễ hội `PUBLISHED`. Ẩn lễ hội dùng trạng thái `CANCELLED`.
 
+## Luồng Giai đoạn 5
+
+- User đăng nhập: `/itineraries` danh sách chuyến đi, `/itineraries/new` tạo chuyến đi, `/itineraries/:id` xem và quản lý theo ngày, `/itineraries/:id/edit` sửa chuyến đi.
+- Thêm địa điểm vào lịch trình từ `/explore` hoặc trang chi tiết địa điểm.
+- Admin không có màn quản lý lịch trình cá nhân của User.
+
 ## Quyết định đã chốt
 
 - Cookie httpOnly cho JWT
@@ -56,3 +62,4 @@ JWT nằm trong cookie httpOnly. Frontend luôn gửi `credentials: 'include'`. 
 - Ảnh địa điểm upload local, tối đa 5MB
 - Lễ hội MVP: một khoảng `start_date`/`end_date`, chưa có `festival_occurrences`
 - Ảnh lễ hội upload local, mỗi lễ hội một `image_url`
+- Lịch trình MVP chỉ riêng tư; chia sẻ để phiên bản sau

@@ -17,7 +17,10 @@ import { ExplorePage } from '../pages/user/ExplorePage'
 import { FestivalDetailPage } from '../pages/user/FestivalDetailPage'
 import { FestivalsPage } from '../pages/user/FestivalsPage'
 import { HomePage } from '../pages/user/HomePage'
+import { ItineraryDetailPage } from '../pages/user/ItineraryDetailPage'
+import { ItineraryFormPage } from '../pages/user/ItineraryFormPage'
 import { LoginPage } from '../pages/user/LoginPage'
+import { MyItinerariesPage } from '../pages/user/MyItinerariesPage'
 import { ProfilePage } from '../pages/user/ProfilePage'
 import { RegisterPage } from '../pages/user/RegisterPage'
 
@@ -33,6 +36,38 @@ export const router = createBrowserRouter([
 			{ path: 'festivals/:id', element: <FestivalDetailPage /> },
 			{ path: 'login', element: <LoginPage /> },
 			{ path: 'register', element: <RegisterPage /> },
+			{
+				path: 'itineraries',
+				element: (
+					<RequireAuth>
+						<MyItinerariesPage />
+					</RequireAuth>
+				),
+			},
+			{
+				path: 'itineraries/new',
+				element: (
+					<RequireAuth>
+						<ItineraryFormPage />
+					</RequireAuth>
+				),
+			},
+			{
+				path: 'itineraries/:id',
+				element: (
+					<RequireAuth>
+						<ItineraryDetailPage />
+					</RequireAuth>
+				),
+			},
+			{
+				path: 'itineraries/:id/edit',
+				element: (
+					<RequireAuth>
+						<ItineraryFormPage />
+					</RequireAuth>
+				),
+			},
 			{
 				path: 'profile',
 				element: (
