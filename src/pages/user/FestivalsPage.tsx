@@ -63,7 +63,7 @@ export function FestivalsPage() {
 
 	return (
 		<section className="dx-festivals">
-			<p className="dx-festivals__eyebrow">Giai đoạn 4 · Lễ hội</p>
+			<p className="dx-festivals__eyebrow">Lễ hội</p>
 			<h1>Lễ hội</h1>
 			<p>Xem danh sách lễ hội đã công bố. Thời gian tổ chức là thông tin tham khảo, cần đối chiếu khi đi.</p>
 

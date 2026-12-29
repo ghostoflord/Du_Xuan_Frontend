@@ -77,7 +77,7 @@ export function ExplorePage() {
 
 	return (
 		<section className="dx-explore">
-			<p className="dx-explore__eyebrow">Giai đoạn 3 · Địa điểm</p>
+			<p className="dx-explore__eyebrow">Địa điểm</p>
 			<h1>Khám phá địa điểm</h1>
 			<p>Tìm theo tên, lọc theo tỉnh/thành và danh mục. Chỉ hiện địa điểm đã công bố.</p>
 

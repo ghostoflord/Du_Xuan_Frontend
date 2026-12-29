@@ -26,3 +26,8 @@ dist-ssr
 # Local docs and Cursor config
 docs/
 .cursor/
+
+.env
+.env.*
+!.env.example
+!.env.development

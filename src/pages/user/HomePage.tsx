@@ -32,7 +32,7 @@ export function HomePage() {
 
 	return (
 		<section className="dx-home">
-			<p className="dx-home__eyebrow">Giai đoạn 6 · Địa điểm, lễ hội, lịch trình và bản đồ</p>
+			<p className="dx-home__eyebrow">Địa điểm, lễ hội, lịch trình và bản đồ</p>
 			<h1>Du Xuân</h1>
 			<p>Khám phá địa điểm miền Bắc và lễ hội đã được công bố. Tìm kiếm và lọc thêm ở trang khám phá.</p>
 			<p>

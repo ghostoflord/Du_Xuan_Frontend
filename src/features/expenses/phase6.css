@@ -171,6 +171,10 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 
+	.dx-expense-totals {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
 	.dx-expense-totals > div {
 		padding: 0.7rem;
 	}
