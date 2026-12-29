@@ -66,8 +66,6 @@ export const router = createBrowserRouter([
 			{ path: 'destinations/:id', element: <Lazy><DestinationDetailPage /></Lazy> },
 			{ path: 'festivals', element: <Lazy><FestivalsPage /></Lazy> },
 			{ path: 'festivals/:id', element: <Lazy><FestivalDetailPage /></Lazy> },
-			{ path: 'login', element: <Lazy><LoginPage /></Lazy> },
-			{ path: 'register', element: <Lazy><RegisterPage /></Lazy> },
 			{
 				path: 'itineraries',
 				element: (
@@ -119,6 +117,8 @@ export const router = createBrowserRouter([
 			},
 		],
 	},
+	{ path: '/login', element: <Lazy><LoginPage /></Lazy>, errorElement: <RouteErrorPage /> },
+	{ path: '/register', element: <Lazy><RegisterPage /></Lazy>, errorElement: <RouteErrorPage /> },
 	{ path: '/admin/login', element: <Lazy><AdminLoginPage /></Lazy>, errorElement: <RouteErrorPage /> },
 	{
 		path: '/admin',
