@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../components/common/Button'
+import { ImagePlaceholder } from '../../components/common/ImagePlaceholder'
 import { FavoriteButton } from '../../features/favorites/FavoriteButton'
 import { AddToItinerary } from '../../features/itineraries/AddToItinerary'
 import { Input } from '../../components/common/Input'
@@ -118,7 +119,7 @@ export function ExplorePage() {
 								{item.thumbnailUrl ? (
 									<img src={resolveMediaUrl(item.thumbnailUrl)} alt={item.name} />
 								) : (
-									<div className="dx-explore__placeholder">Chưa có ảnh</div>
+									<ImagePlaceholder />
 								)}
 								<strong>{item.name}</strong>
 								<span>{item.provinceName}</span>

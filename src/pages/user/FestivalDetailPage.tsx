@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { ImagePlaceholder } from '../../components/common/ImagePlaceholder'
 import { getPublicFestival } from '../../services/festivalService'
 import type { FestivalDetail } from '../../types/festival'
 import { formatDateRange } from '../../utils/dates'
@@ -52,7 +53,7 @@ export function FestivalDetailPage() {
 			{detail.imageUrl ? (
 				<img src={resolveMediaUrl(detail.imageUrl)} alt={detail.name} />
 			) : (
-				<p className="dx-festival-detail__empty">Chưa có ảnh cho lễ hội này.</p>
+				<ImagePlaceholder size="detail" label="Chưa có ảnh cho lễ hội này" />
 			)}
 
 			<section>

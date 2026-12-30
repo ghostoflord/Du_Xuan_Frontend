@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Button } from '../../components/common/Button'
+import { ImagePlaceholder } from '../../components/common/ImagePlaceholder'
 import { ConfirmDialog } from '../../components/common/ConfirmDialog'
 import { Input } from '../../components/common/Input'
 import { Textarea } from '../../components/common/Textarea'
@@ -258,7 +259,7 @@ export function FestivalFormPage() {
 				{detail?.imageUrl ? (
 					<img src={resolveMediaUrl(detail.imageUrl)} alt={name || 'Lễ hội'} />
 				) : (
-					<p>Chưa có ảnh lễ hội.</p>
+					<ImagePlaceholder size="detail" label="Chưa có ảnh lễ hội" />
 				)}
 			</section>
 
@@ -276,7 +277,7 @@ export function FestivalFormPage() {
 					{detail.imageUrl ? (
 						<img src={resolveMediaUrl(detail.imageUrl)} alt={detail.name} />
 					) : (
-						<p>Chưa có ảnh.</p>
+						<ImagePlaceholder size="detail" />
 					)}
 				</section>
 			)}

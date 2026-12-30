@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ImagePlaceholder } from '../../components/common/ImagePlaceholder'
 import { FavoriteButton } from '../../features/favorites/FavoriteButton'
 import { getPublicDestinations } from '../../services/destinationService'
 import type { DestinationSummary } from '../../types/destination'
@@ -34,7 +35,7 @@ export function HomePage() {
 		<section className="dx-home">
 			<p className="dx-home__eyebrow">Địa điểm, lễ hội, lịch trình và bản đồ</p>
 			<h1>Du Xuân</h1>
-			<p>Khám phá địa điểm miền Bắc và lễ hội đã được công bố. Tìm kiếm và lọc thêm ở trang khám phá.</p>
+			<p>Khám phá địa điểm và lễ hội đã được công bố. Tìm kiếm và lọc thêm ở trang khám phá.</p>
 			<p>
 				<Link to="/explore">Đi tới trang khám phá</Link>
 				{' · '}
@@ -54,7 +55,7 @@ export function HomePage() {
 								{item.thumbnailUrl ? (
 									<img src={resolveMediaUrl(item.thumbnailUrl)} alt={item.name} />
 								) : (
-									<div className="dx-explore__placeholder">Chưa có ảnh</div>
+									<ImagePlaceholder />
 								)}
 								<strong>{item.name}</strong>
 								<span>{item.provinceName}</span>
