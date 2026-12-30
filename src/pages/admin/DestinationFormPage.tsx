@@ -24,6 +24,9 @@ import { resolveMediaUrl } from '../../utils/media'
 import { destinationStatusLabels } from '../../utils/statusLabels'
 import './destination-form.css'
 
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024
+
 function slugify(value: string) {
 	return value
 		.normalize('NFD')
@@ -59,6 +62,7 @@ export function DestinationFormPage() {
 	const [loading, setLoading] = useState(true)
 	const [pendingDelete, setPendingDelete] = useState<DestinationImage | null>(null)
 	const [pendingStatus, setPendingStatus] = useState<DestinationStatus | null>(null)
+	const [uploading, setUploading] = useState(false)
 
 	useEffect(() => {
 		let cancelled = false
@@ -168,14 +172,33 @@ export function DestinationFormPage() {
 	}
 
 	async function handleUpload(fileList: FileList | null) {
-		if (!detail || !fileList?.[0]) return
+		if (!detail || !fileList?.length) return
+		const files = Array.from(fileList)
+		const invalid = files.find((file) => !ALLOWED_IMAGE_TYPES.has(file.type) || file.size > MAX_IMAGE_BYTES)
+		if (invalid) {
+			toast.error(
+				!ALLOWED_IMAGE_TYPES.has(invalid.type)
+					? 'Chỉ nhận ảnh JPEG, PNG hoặc WEBP'
+					: 'Ảnh tối đa 5MB',
+			)
+			if (fileInputRef.current) {
+				fileInputRef.current.value = ''
+			}
+			return
+		}
+
+		setUploading(true)
 		try {
-			const response = await uploadDestinationImage(detail.id, fileList[0])
-			toast.success(response.message)
+			for (const file of files) {
+				await uploadDestinationImage(detail.id, file)
+			}
+			toast.success(files.length === 1 ? 'Tải ảnh thành công' : `Đã tải ${files.length} ảnh`)
 			await reloadDetail(detail.id)
 		} catch (err) {
 			toast.error(err instanceof Error ? err.message : 'Tải ảnh thất bại')
+			await reloadDetail(detail.id)
 		} finally {
+			setUploading(false)
 			if (fileInputRef.current) {
 				fileInputRef.current.value = ''
 			}
@@ -252,6 +275,9 @@ export function DestinationFormPage() {
 
 	const previewLat = latitude ? Number(latitude) : null
 	const previewLng = longitude ? Number(longitude) : null
+	const galleryImages = detail
+		? [...detail.images].sort((left, right) => left.displayOrder - right.displayOrder || left.id - right.id)
+		: []
 
 	return (
 		<section className="dx-destination-form">
@@ -370,38 +396,74 @@ export function DestinationFormPage() {
 
 			{detail && (
 				<section className="dx-destination-form__images">
-					<h2>Hình ảnh</h2>
-					<p>Tải ảnh JPEG/PNG/WEBP, tối đa 5MB. Ảnh đầu tiên sẽ là ảnh đại diện.</p>
-					<input
-						ref={fileInputRef}
-						type="file"
-						accept="image/jpeg,image/png,image/webp"
-						onChange={(event) => void handleUpload(event.target.files)}
-					/>
+					<div className="dx-destination-form__images-head">
+						<div>
+							<h2>Hình ảnh</h2>
+							<p>Tải ảnh JPEG/PNG/WEBP, tối đa 5MB mỗi ảnh. Có thể chọn nhiều ảnh cùng lúc. Ảnh đầu tiên sẽ là ảnh đại diện.</p>
+						</div>
+						<div className="dx-destination-form__upload">
+							<input
+								ref={fileInputRef}
+								className="dx-destination-form__file"
+								type="file"
+								accept="image/jpeg,image/png,image/webp"
+								multiple
+								disabled={uploading}
+								onChange={(event) => void handleUpload(event.target.files)}
+							/>
+							<Button type="button" disabled={uploading} onClick={() => fileInputRef.current?.click()}>
+								{uploading ? 'Đang tải ảnh...' : 'Chọn ảnh'}
+							</Button>
+						</div>
+					</div>
+					{galleryImages.length === 0 && <p className="dx-destination-form__images-empty">Chưa có ảnh. Chọn ảnh để thêm vào album.</p>}
 					<div className="dx-destination-form__gallery">
-						{detail.images.map((image) => (
+						{galleryImages.map((image, index) => (
 							<article key={image.id}>
-								<img src={resolveMediaUrl(image.imageUrl)} alt={image.caption || detail.name} />
-								<p>{image.thumbnail ? 'Ảnh đại diện' : `Thứ tự ${image.displayOrder}`}</p>
+								<div className="dx-destination-form__thumb">
+									<img src={resolveMediaUrl(image.imageUrl)} alt={image.caption || detail.name} />
+									{image.thumbnail && <span>Ảnh đại diện</span>}
+								</div>
+								<p className="dx-destination-form__order">Thứ tự {index + 1}</p>
 								<Input
 									label="Chú thích"
 									name={`caption-${image.id}`}
 									defaultValue={image.caption ?? ''}
 									onBlur={(event) => void saveCaption(image, event.target.value)}
 								/>
-								<div>
-									<Button type="button" variant="secondary" size="sm" onClick={() => void markThumbnail(image)}>
+								<div className="dx-destination-form__image-actions">
+									<Button
+										type="button"
+										variant="secondary"
+										size="sm"
+										disabled={image.thumbnail || uploading}
+										onClick={() => void markThumbnail(image)}
+									>
 										Đặt đại diện
 									</Button>
-									<Button type="button" variant="secondary" size="sm" onClick={() => void moveImage(image, -1)}>
-										Lên
-									</Button>
-									<Button type="button" variant="secondary" size="sm" onClick={() => void moveImage(image, 1)}>
-										Xuống
-									</Button>
-									<Button type="button" variant="danger" size="sm" onClick={() => setPendingDelete(image)}>
-										Xóa
-									</Button>
+									<div className="dx-destination-form__image-order">
+										<Button
+											type="button"
+											variant="secondary"
+											size="sm"
+											disabled={index === 0 || uploading}
+											onClick={() => void moveImage(image, -1)}
+										>
+											Lên
+										</Button>
+										<Button
+											type="button"
+											variant="secondary"
+											size="sm"
+											disabled={index === galleryImages.length - 1 || uploading}
+											onClick={() => void moveImage(image, 1)}
+										>
+											Xuống
+										</Button>
+										<Button type="button" variant="danger" size="sm" disabled={uploading} onClick={() => setPendingDelete(image)}>
+											Xóa
+										</Button>
+									</div>
 								</div>
 							</article>
 						))}
