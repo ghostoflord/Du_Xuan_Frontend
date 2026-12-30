@@ -7,7 +7,7 @@ import { Select } from '../../components/common/Select'
 import { Textarea } from '../../components/common/Textarea'
 import { DestinationMap } from '../../components/destination/DestinationMap'
 import { useToast } from '../../features/toast/useToast'
-import { getAdminProvinces, getPublicCategories } from '../../services/catalogService'
+import { getAdminCategories, getAdminProvinces } from '../../services/catalogService'
 import {
 	createDestination,
 	deleteDestinationImage,
@@ -20,6 +20,7 @@ import {
 import type { Category, Province } from '../../types/catalog'
 import type { DestinationDetail, DestinationImage, DestinationStatus } from '../../types/destination'
 import { resolveMediaUrl } from '../../utils/media'
+import { destinationStatusLabels } from '../../utils/statusLabels'
 import './destination-form.css'
 
 function slugify(value: string) {
@@ -62,13 +63,29 @@ export function DestinationFormPage() {
 		let cancelled = false
 		async function load() {
 			try {
-				const [provinceResponse, categoryResponse] = await Promise.all([
-					getAdminProvinces({ page: 1, size: 50 }),
-					getPublicCategories(),
-				])
+				const loadedProvinces: Province[] = []
+				let provincePage = 0
+				let provincePages = 1
+				while (provincePage < provincePages) {
+					provincePage += 1
+					const provinceResponse = await getAdminProvinces({ page: provincePage, size: 50 })
+					loadedProvinces.push(...(provinceResponse.data?.items ?? []))
+					provincePages = provinceResponse.data?.totalPages ?? provincePage
+				}
+
+				const loadedCategories: Category[] = []
+				let categoryPage = 0
+				let categoryPages = 1
+				while (categoryPage < categoryPages) {
+					categoryPage += 1
+					const categoryResponse = await getAdminCategories({ page: categoryPage, size: 50 })
+					loadedCategories.push(...(categoryResponse.data?.items ?? []))
+					categoryPages = categoryResponse.data?.totalPages ?? categoryPage
+				}
+
 				if (cancelled) return
-				setProvinces(provinceResponse.data?.items ?? [])
-				setCategories(categoryResponse.data ?? [])
+				setProvinces(loadedProvinces)
+				setCategories(loadedCategories)
 				if (id) {
 					const response = await getAdminDestination(Number(id))
 					if (cancelled || !response.data) return
@@ -244,7 +261,7 @@ export function DestinationFormPage() {
 			{detail && (
 				<section className="dx-destination-form__status">
 					<p>
-						Trạng thái hiện tại: <strong>{detail.status}</strong>
+						Trạng thái hiện tại: <strong>{destinationStatusLabels[detail.status]}</strong>
 						{detail.status === 'PUBLISHED' && (
 							<>
 								{' '}

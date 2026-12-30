@@ -3,6 +3,7 @@ import { Button } from '../../components/common/Button'
 import { ConfirmDialog } from '../../components/common/ConfirmDialog'
 import { Input } from '../../components/common/Input'
 import { Modal } from '../../components/common/Modal'
+import { Pagination } from '../../components/common/Pagination'
 import { Textarea } from '../../components/common/Textarea'
 import { useToast } from '../../features/toast/useToast'
 import { createCategory, deleteCategory, getAdminCategories, updateCategory } from '../../services/catalogService'
@@ -191,19 +192,12 @@ export function CategoriesPage() {
 				</div>
 			)}
 
-			{totalPages > 1 && (
-				<div className="dx-catalog__pager">
-					<Button type="button" variant="secondary" size="sm" disabled={page <= 1} onClick={() => void loadItems(page - 1)}>
-						Trước
-					</Button>
-					<span>
-						Trang {page}/{totalPages}
-					</span>
-					<Button type="button" variant="secondary" size="sm" disabled={page >= totalPages} onClick={() => void loadItems(page + 1)}>
-						Sau
-					</Button>
-				</div>
-			)}
+			<Pagination
+				page={page}
+				totalPages={totalPages}
+				disabled={state === 'loading'}
+				onPageChange={(nextPage) => void loadItems(nextPage)}
+			/>
 
 			<Modal title={editing ? 'Sửa danh mục' : 'Thêm danh mục'} open={formOpen} onClose={() => setFormOpen(false)}>
 				<form className="dx-catalog__form" onSubmit={(event) => void handleSubmit(event)}>

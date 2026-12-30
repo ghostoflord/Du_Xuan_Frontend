@@ -3,6 +3,7 @@ import { Button } from '../../components/common/Button'
 import { ConfirmDialog } from '../../components/common/ConfirmDialog'
 import { Input } from '../../components/common/Input'
 import { Modal } from '../../components/common/Modal'
+import { Pagination } from '../../components/common/Pagination'
 import { Select } from '../../components/common/Select'
 import { Textarea } from '../../components/common/Textarea'
 import { useToast } from '../../features/toast/useToast'
@@ -13,6 +14,7 @@ import {
 	updateProvinceStatus,
 } from '../../services/catalogService'
 import type { Province, ProvinceStatus } from '../../types/catalog'
+import { provinceStatusLabels } from '../../utils/statusLabels'
 import './catalog.css'
 
 type LoadState = 'loading' | 'success' | 'error'
@@ -150,8 +152,8 @@ export function ProvincesPage() {
 				<Input label="Tìm kiếm" name="q" value={q} onChange={(event) => setQ(event.target.value)} placeholder="Tên hoặc mã tỉnh" />
 				<Select label="Trạng thái" name="status" value={status} onChange={(event) => setStatus(event.target.value as ProvinceStatus | '')}>
 					<option value="">Tất cả</option>
-					<option value="ACTIVE">ACTIVE</option>
-					<option value="INACTIVE">INACTIVE</option>
+					<option value="ACTIVE">{provinceStatusLabels.ACTIVE}</option>
+					<option value="INACTIVE">{provinceStatusLabels.INACTIVE}</option>
 				</Select>
 				<Button type="submit">Lọc</Button>
 			</form>
@@ -181,7 +183,7 @@ export function ProvincesPage() {
 									<td>{province.description || '—'}</td>
 									<td>
 										<span className={`dx-catalog__badge dx-catalog__badge--${province.status === 'ACTIVE' ? 'active' : 'inactive'}`}>
-											{province.status}
+											{provinceStatusLabels[province.status]}
 										</span>
 									</td>
 									<td className="dx-catalog__actions">
@@ -204,19 +206,12 @@ export function ProvincesPage() {
 				</div>
 			)}
 
-			{totalPages > 1 && (
-				<div className="dx-catalog__pager">
-					<Button type="button" variant="secondary" size="sm" disabled={page <= 1} onClick={() => void loadItems(page - 1)}>
-						Trước
-					</Button>
-					<span>
-						Trang {page}/{totalPages}
-					</span>
-					<Button type="button" variant="secondary" size="sm" disabled={page >= totalPages} onClick={() => void loadItems(page + 1)}>
-						Sau
-					</Button>
-				</div>
-			)}
+			<Pagination
+				page={page}
+				totalPages={totalPages}
+				disabled={state === 'loading'}
+				onPageChange={(nextPage) => void loadItems(nextPage)}
+			/>
 
 			<Modal title={editing ? 'Sửa tỉnh/thành' : 'Thêm tỉnh/thành'} open={formOpen} onClose={() => setFormOpen(false)}>
 				<form className="dx-catalog__form" onSubmit={(event) => void handleSubmit(event)}>

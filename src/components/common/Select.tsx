@@ -23,6 +23,23 @@ type OptionItem = {
 	disabled: boolean
 }
 
+function optionLabel(node: ReactNode): string {
+	return Children.toArray(node)
+		.map((child) => {
+			if (child == null || typeof child === 'boolean') {
+				return ''
+			}
+			if (typeof child === 'string' || typeof child === 'number') {
+				return String(child)
+			}
+			if (isValidElement<{ children?: ReactNode }>(child)) {
+				return optionLabel(child.props.children)
+			}
+			return ''
+		})
+		.join('')
+}
+
 function readOptions(children: ReactNode): OptionItem[] {
 	return Children.toArray(children).flatMap((child) => {
 		if (!isValidElement<{ value?: string | number; disabled?: boolean; children?: ReactNode }>(child)) {
@@ -34,7 +51,7 @@ function readOptions(children: ReactNode): OptionItem[] {
 		return [
 			{
 				value: String(child.props.value ?? ''),
-				label: String(child.props.children ?? ''),
+				label: optionLabel(child.props.children),
 				disabled: Boolean(child.props.disabled),
 			},
 		]
