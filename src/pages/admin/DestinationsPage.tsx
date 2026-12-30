@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom'
 import { Button } from '../../components/common/Button'
 import { ConfirmDialog } from '../../components/common/ConfirmDialog'
 import { Input } from '../../components/common/Input'
+import { Pagination } from '../../components/common/Pagination'
 import { Select } from '../../components/common/Select'
 import { useToast } from '../../features/toast/useToast'
 import { getAdminCategories, getAdminProvinces } from '../../services/catalogService'
 import { getAdminDestinations, updateDestinationStatus } from '../../services/destinationService'
 import type { Category, Province } from '../../types/catalog'
 import type { DestinationStatus, DestinationSummary } from '../../types/destination'
+import { destinationStatusLabels } from '../../utils/statusLabels'
 import './catalog.css'
 import './destination-form.css'
 
@@ -48,25 +50,42 @@ export function DestinationsPage() {
 
 	useEffect(() => {
 		let cancelled = false
-		Promise.all([
-			getAdminDestinations({ page: 1, size: 10 }),
-			getAdminProvinces({ page: 1, size: 50 }),
-			getAdminCategories({ page: 1, size: 50 }),
-		])
-			.then(([destinationResponse, provinceResponse, categoryResponse]) => {
-				if (cancelled) return
-				setItems(destinationResponse.data?.items ?? [])
-				setTotalPages(destinationResponse.data?.totalPages ?? 0)
-				setPage(destinationResponse.data?.page ?? 1)
-				setProvinces(provinceResponse.data?.items ?? [])
-				setCategories(categoryResponse.data?.items ?? [])
-				setState('success')
-			})
-			.catch((err: unknown) => {
-				if (cancelled) return
-				setError(err instanceof Error ? err.message : 'Không tải được danh sách địa điểm')
-				setState('error')
-			})
+		async function loadFilters() {
+			const loadedProvinces: Province[] = []
+			let provincePage = 0
+			let provincePages = 1
+			while (provincePage < provincePages) {
+				provincePage += 1
+				const provinceResponse = await getAdminProvinces({ page: provincePage, size: 50 })
+				loadedProvinces.push(...(provinceResponse.data?.items ?? []))
+				provincePages = provinceResponse.data?.totalPages ?? provincePage
+			}
+
+			const loadedCategories: Category[] = []
+			let categoryPage = 0
+			let categoryPages = 1
+			while (categoryPage < categoryPages) {
+				categoryPage += 1
+				const categoryResponse = await getAdminCategories({ page: categoryPage, size: 50 })
+				loadedCategories.push(...(categoryResponse.data?.items ?? []))
+				categoryPages = categoryResponse.data?.totalPages ?? categoryPage
+			}
+
+			const destinationResponse = await getAdminDestinations({ page: 1, size: 10 })
+			if (cancelled) return
+			setItems(destinationResponse.data?.items ?? [])
+			setTotalPages(destinationResponse.data?.totalPages ?? 0)
+			setPage(destinationResponse.data?.page ?? 1)
+			setProvinces(loadedProvinces)
+			setCategories(loadedCategories)
+			setState('success')
+		}
+
+		void loadFilters().catch((err: unknown) => {
+			if (cancelled) return
+			setError(err instanceof Error ? err.message : 'Không tải được danh sách địa điểm')
+			setState('error')
+		})
 		return () => {
 			cancelled = true
 		}
@@ -118,9 +137,9 @@ export function DestinationsPage() {
 				</Select>
 				<Select label="Trạng thái" name="status" value={status} onChange={(event) => setStatus(event.target.value as DestinationStatus | '')}>
 					<option value="">Tất cả</option>
-					<option value="DRAFT">DRAFT</option>
-					<option value="PUBLISHED">PUBLISHED</option>
-					<option value="INACTIVE">INACTIVE</option>
+					<option value="DRAFT">{destinationStatusLabels.DRAFT}</option>
+					<option value="PUBLISHED">{destinationStatusLabels.PUBLISHED}</option>
+					<option value="INACTIVE">{destinationStatusLabels.INACTIVE}</option>
 				</Select>
 				<Button type="submit">Lọc</Button>
 			</form>
@@ -148,7 +167,7 @@ export function DestinationsPage() {
 									<td>{item.categoryNames.join(', ') || '—'}</td>
 									<td>
 										<span className={`dx-catalog__badge dx-catalog__badge--${item.status === 'PUBLISHED' ? 'active' : 'inactive'}`}>
-											{item.status}
+											{destinationStatusLabels[item.status]}
 										</span>
 									</td>
 									<td className="dx-catalog__actions">
@@ -203,19 +222,12 @@ export function DestinationsPage() {
 				</div>
 			)}
 
-			{totalPages > 1 && (
-				<div className="dx-catalog__pager">
-					<Button type="button" variant="secondary" size="sm" disabled={page <= 1} onClick={() => void loadItems(page - 1)}>
-						Trước
-					</Button>
-					<span>
-						Trang {page}/{totalPages}
-					</span>
-					<Button type="button" variant="secondary" size="sm" disabled={page >= totalPages} onClick={() => void loadItems(page + 1)}>
-						Sau
-					</Button>
-				</div>
-			)}
+			<Pagination
+				page={page}
+				totalPages={totalPages}
+				disabled={state === 'loading'}
+				onPageChange={(nextPage) => void loadItems(nextPage)}
+			/>
 
 			<ConfirmDialog
 				open={Boolean(pending)}

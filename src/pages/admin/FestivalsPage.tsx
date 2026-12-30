@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom'
 import { Button } from '../../components/common/Button'
 import { ConfirmDialog } from '../../components/common/ConfirmDialog'
 import { Input } from '../../components/common/Input'
+import { Pagination } from '../../components/common/Pagination'
 import { Select } from '../../components/common/Select'
 import { useToast } from '../../features/toast/useToast'
 import { getAdminFestivals, updateFestivalStatus } from '../../services/festivalService'
 import type { FestivalStatus, FestivalSummary } from '../../types/festival'
 import { formatDateRange } from '../../utils/dates'
+import { festivalStatusLabels } from '../../utils/statusLabels'
 import './catalog.css'
 import './festival-form.css'
 
@@ -96,9 +98,9 @@ export function FestivalsPage() {
 					onChange={(event) => setStatus(event.target.value as FestivalStatus | '')}
 				>
 					<option value="">Tất cả</option>
-					<option value="DRAFT">DRAFT</option>
-					<option value="PUBLISHED">PUBLISHED</option>
-					<option value="CANCELLED">CANCELLED</option>
+					<option value="DRAFT">{festivalStatusLabels.DRAFT}</option>
+					<option value="PUBLISHED">{festivalStatusLabels.PUBLISHED}</option>
+					<option value="CANCELLED">{festivalStatusLabels.CANCELLED}</option>
 				</Select>
 				<Button type="submit">Lọc</Button>
 			</form>
@@ -124,7 +126,7 @@ export function FestivalsPage() {
 									<td>{formatDateRange(item.startDate, item.endDate)}</td>
 									<td>
 										<span className={`dx-catalog__badge dx-catalog__badge--${item.status === 'PUBLISHED' ? 'active' : 'inactive'}`}>
-											{item.status}
+											{festivalStatusLabels[item.status]}
 										</span>
 									</td>
 									<td className="dx-catalog__actions">
@@ -179,19 +181,12 @@ export function FestivalsPage() {
 				</div>
 			)}
 
-			{totalPages > 1 && (
-				<div className="dx-catalog__pager">
-					<Button type="button" variant="secondary" size="sm" disabled={page <= 1} onClick={() => void loadItems(page - 1)}>
-						Trước
-					</Button>
-					<span>
-						Trang {page}/{totalPages}
-					</span>
-					<Button type="button" variant="secondary" size="sm" disabled={page >= totalPages} onClick={() => void loadItems(page + 1)}>
-						Sau
-					</Button>
-				</div>
-			)}
+			<Pagination
+				page={page}
+				totalPages={totalPages}
+				disabled={state === 'loading'}
+				onPageChange={(nextPage) => void loadItems(nextPage)}
+			/>
 
 			<ConfirmDialog
 				open={Boolean(pending)}

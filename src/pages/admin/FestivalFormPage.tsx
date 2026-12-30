@@ -17,6 +17,7 @@ import type { DestinationSummary } from '../../types/destination'
 import type { FestivalDetail, FestivalStatus } from '../../types/festival'
 import { formatDateRange } from '../../utils/dates'
 import { resolveMediaUrl } from '../../utils/media'
+import { destinationStatusLabels, festivalStatusLabels } from '../../utils/statusLabels'
 import './festival-form.css'
 import './catalog.css'
 
@@ -159,6 +160,9 @@ export function FestivalFormPage() {
 		return <p>Đang tải form lễ hội...</p>
 	}
 
+	const pickerDestinations = destinations.filter(
+		(destination) => destination.status !== 'INACTIVE' || destinationIds.includes(destination.id),
+	)
 	const selectedDestinations = destinations.filter((item) => destinationIds.includes(item.id))
 
 	return (
@@ -170,7 +174,7 @@ export function FestivalFormPage() {
 			{detail && (
 				<section className="dx-festival-form__status">
 					<p>
-						Trạng thái hiện tại: <strong>{detail.status}</strong>
+						Trạng thái hiện tại: <strong>{festivalStatusLabels[detail.status]}</strong>
 						{detail.status === 'PUBLISHED' && (
 							<>
 								{' '}
@@ -220,15 +224,15 @@ export function FestivalFormPage() {
 				</div>
 				<fieldset className="dx-festival-form__full dx-festival-form__destinations">
 					<legend>Địa điểm tổ chức</legend>
-					{destinations.length === 0 && <p>Chưa có địa điểm để liên kết.</p>}
-					{destinations.map((destination) => (
+					{pickerDestinations.length === 0 && <p>Chưa có địa điểm để liên kết.</p>}
+					{pickerDestinations.map((destination) => (
 						<label key={destination.id}>
 							<input
 								type="checkbox"
 								checked={destinationIds.includes(destination.id)}
 								onChange={() => toggleDestination(destination.id)}
 							/>
-							{destination.name} · {destination.provinceName} ({destination.status})
+							{destination.name} · {destination.provinceName} ({destinationStatusLabels[destination.status]})
 						</label>
 					))}
 				</fieldset>
