@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../components/common/Button'
+import { ImagePlaceholder } from '../../components/common/ImagePlaceholder'
 import { Input } from '../../components/common/Input'
 import { getPublicFestivals } from '../../services/festivalService'
 import type { FestivalSummary } from '../../types/festival'
@@ -87,7 +88,7 @@ export function FestivalsPage() {
 							{item.imageUrl ? (
 								<img src={resolveMediaUrl(item.imageUrl)} alt={item.name} />
 							) : (
-								<div className="dx-explore__placeholder">Chưa có ảnh</div>
+								<ImagePlaceholder />
 							)}
 							<strong>{item.name}</strong>
 							<span>{formatDateRange(item.startDate, item.endDate)}</span>

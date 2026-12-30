@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../components/common/Button'
+import { ImagePlaceholder } from '../../components/common/ImagePlaceholder'
 import { useAuth } from '../../features/auth/useAuth'
 import { useFavorites } from '../../features/favorites/favoritesContext'
 import { AddToItinerary } from '../../features/itineraries/AddToItinerary'
@@ -97,7 +98,7 @@ function FavoritesContent() {
 										{destination.thumbnailUrl ? (
 											<img src={resolveMediaUrl(destination.thumbnailUrl)} alt={destination.name} />
 										) : (
-											<div className="dx-explore__placeholder">Chưa có ảnh</div>
+											<ImagePlaceholder />
 										)}
 										<strong>{destination.name}</strong>
 										<span>{destination.provinceName}</span>
@@ -105,7 +106,7 @@ function FavoritesContent() {
 									</Link>
 								) : (
 									<div className="dx-explore__card-link">
-										<div className="dx-explore__placeholder">Không còn hiển thị</div>
+										<ImagePlaceholder label="Không còn hiển thị" />
 										<strong>Địa điểm hiện không còn được công bố</strong>
 									</div>
 								)}

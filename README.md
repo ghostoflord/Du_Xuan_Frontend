@@ -73,7 +73,7 @@ Frontend được build thành file tĩnh và phục vụ bằng Nginx. Cấu h�
 - Avatar chỉ nhập URL
 - Role `USER` / `ADMIN`
 - Không đổi mật khẩu trong MVP
-- Phạm vi dữ liệu mẫu: miền Bắc
+- Phạm vi dữ liệu mẫu: 34 tỉnh/thành. Khách chỉ thấy địa điểm `PUBLISHED`; địa điểm nháp toàn quốc chỉ hiện trong Admin.
 - Chỉ Admin đăng địa điểm
 - Ảnh địa điểm upload local, tối đa 5MB
 - Lễ hội MVP: một khoảng `start_date`/`end_date`, chưa có `festival_occurrences`

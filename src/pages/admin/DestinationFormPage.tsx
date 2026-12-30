@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Button } from '../../components/common/Button'
+import { ImagePlaceholder } from '../../components/common/ImagePlaceholder'
 import { ConfirmDialog } from '../../components/common/ConfirmDialog'
 import { Input } from '../../components/common/Input'
 import { Select } from '../../components/common/Select'
@@ -359,6 +360,7 @@ export function DestinationFormPage() {
 				<p>{description || 'Chưa có mô tả.'}</p>
 				<p>Giờ tham quan: {openingHours || 'Chưa xác minh'}</p>
 				<p>Giá vé: {ticketPrice ? `${Number(ticketPrice).toLocaleString('vi-VN')} đ` : 'Chưa xác minh'}</p>
+				{detail && detail.images.length === 0 && <ImagePlaceholder size="detail" />}
 				{previewLat != null && previewLng != null && Number.isFinite(previewLat) && Number.isFinite(previewLng) ? (
 					<DestinationMap latitude={previewLat} longitude={previewLng} label={name || 'Địa điểm'} />
 				) : (

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { ImagePlaceholder } from '../../components/common/ImagePlaceholder'
 import { DestinationMap } from '../../components/destination/DestinationMap'
 import { FavoriteButton } from '../../features/favorites/FavoriteButton'
 import { AddToItinerary } from '../../features/itineraries/AddToItinerary'
@@ -62,7 +63,7 @@ export function DestinationDetailPage() {
 					))}
 				</div>
 			) : (
-				<p className="dx-destination-detail__empty">Chưa có ảnh cho địa điểm này.</p>
+				<ImagePlaceholder size="detail" label="Chưa có ảnh cho địa điểm này" />
 			)}
 
 			<section>
