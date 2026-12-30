@@ -3,6 +3,18 @@
 	gap: 1rem;
 }
 
+.dx-users__toolbar {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.75rem;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.dx-users__toolbar h1 {
+	margin: 0;
+}
+
 .dx-users__filters {
 	position: relative;
 	z-index: 4;
@@ -146,6 +158,57 @@
 .dx-users__edit {
 	display: grid;
 	gap: 0.75rem;
+}
+
+.dx-users__avatar-field {
+	display: grid;
+	gap: 0.55rem;
+}
+
+.dx-users__avatar-field > p {
+	margin: 0;
+	color: #8a3a28;
+	font-size: 0.86rem;
+	font-weight: 700;
+}
+
+.dx-users__hint {
+	color: #7a5648 !important;
+	font-size: 0.82rem !important;
+	font-weight: 400 !important;
+	line-height: 1.45;
+}
+
+.dx-users__upload {
+	position: relative;
+}
+
+.dx-users__file {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.dx-users__avatar,
+.dx-users__detail-table .dx-image-placeholder,
+.dx-users__avatar-field .dx-image-placeholder {
+	width: 7.5rem;
+	height: 7.5rem;
+	object-fit: cover;
+	border-radius: 16px;
+	border: 1px solid #e2c36a;
+	background: #fff8ee;
+}
+
+.dx-users__avatar-field .dx-image-placeholder,
+.dx-users__detail-table .dx-image-placeholder {
+	min-height: 7.5rem;
 }
 
 .dx-users__pager {

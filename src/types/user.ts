@@ -32,6 +32,14 @@ export type RegisterPayload = {
 	phone?: string
 }
 
+export type AdminCreateUserPayload = {
+	fullName: string
+	email: string
+	password: string
+	phone?: string
+	role?: string
+}
+
 export type UpdateProfilePayload = {
 	fullName: string
 	phone?: string

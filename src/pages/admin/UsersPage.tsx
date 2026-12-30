@@ -1,17 +1,53 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Button } from '../../components/common/Button'
 import { ConfirmDialog } from '../../components/common/ConfirmDialog'
+import { ImagePlaceholder } from '../../components/common/ImagePlaceholder'
 import { Input } from '../../components/common/Input'
 import { Modal } from '../../components/common/Modal'
 import { Pagination } from '../../components/common/Pagination'
 import { Select } from '../../components/common/Select'
 import { useToast } from '../../features/toast/useToast'
-import { getAdminUser, getAdminUsers, updateAdminUser, updateAdminUserStatus } from '../../services/adminUserService'
+import {
+	createAdminUser,
+	getAdminUser,
+	getAdminUsers,
+	updateAdminUser,
+	updateAdminUserStatus,
+	uploadAdminUserAvatar,
+} from '../../services/adminUserService'
 import type { UserProfile, UserStatus } from '../../types/user'
+import { resolveMediaUrl } from '../../utils/media'
 import { userStatusLabels } from '../../utils/statusLabels'
 import './users.css'
 
 type LoadState = 'loading' | 'success' | 'error'
+
+const AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+const AVATAR_MAX_BYTES = 5 * 1024 * 1024
+
+function validateAvatarFile(file: File) {
+	if (!AVATAR_TYPES.includes(file.type)) {
+		return 'Chỉ nhận ảnh JPEG, PNG hoặc WEBP'
+	}
+	if (file.size > AVATAR_MAX_BYTES) {
+		return 'Ảnh tối đa 5MB'
+	}
+	return ''
+}
+
+function replaceObjectUrl(currentUrl: string, file: File | null) {
+	if (currentUrl) {
+		URL.revokeObjectURL(currentUrl)
+	}
+	return file ? URL.createObjectURL(file) : ''
+}
+
+function AvatarPreview({ src, label }: { src?: string; label: string }) {
+	if (src) {
+		return <img className="dx-users__avatar" src={src} alt={label} />
+	}
+	return <ImagePlaceholder label="Chưa có ảnh" size="card" />
+}
 
 export function UsersPage() {
 	const [q, setQ] = useState('')
@@ -27,8 +63,20 @@ export function UsersPage() {
 	const [editUser, setEditUser] = useState<UserProfile | null>(null)
 	const [editFullName, setEditFullName] = useState('')
 	const [editPhone, setEditPhone] = useState('')
-	const [editAvatarUrl, setEditAvatarUrl] = useState('')
+	const [editAvatarFile, setEditAvatarFile] = useState<File | null>(null)
+	const [createOpen, setCreateOpen] = useState(false)
+	const [createFullName, setCreateFullName] = useState('')
+	const [createEmail, setCreateEmail] = useState('')
+	const [createPassword, setCreatePassword] = useState('')
+	const [createPhone, setCreatePhone] = useState('')
+	const [createRole, setCreateRole] = useState('USER')
+	const [createAvatarFile, setCreateAvatarFile] = useState<File | null>(null)
+	const [createPreviewUrl, setCreatePreviewUrl] = useState('')
+	const [editPreviewUrl, setEditPreviewUrl] = useState('')
+	const [saving, setSaving] = useState(false)
 	const [pendingStatusUser, setPendingStatusUser] = useState<UserProfile | null>(null)
+	const createFileInputRef = useRef<HTMLInputElement>(null)
+	const editFileInputRef = useRef<HTMLInputElement>(null)
 
 	async function loadUsers(nextPage = page) {
 		setState('loading')
@@ -87,24 +135,96 @@ export function UsersPage() {
 		setEditUser(user)
 		setEditFullName(user.fullName)
 		setEditPhone(user.phone ?? '')
-		setEditAvatarUrl(user.avatarUrl ?? '')
+		setEditAvatarFile(null)
+		setEditPreviewUrl((currentUrl) => replaceObjectUrl(currentUrl, null))
+	}
+
+	function resetCreateForm() {
+		setCreateFullName('')
+		setCreateEmail('')
+		setCreatePassword('')
+		setCreatePhone('')
+		setCreateRole('USER')
+		setCreateAvatarFile(null)
+		setCreatePreviewUrl((currentUrl) => replaceObjectUrl(currentUrl, null))
+		if (createFileInputRef.current) {
+			createFileInputRef.current.value = ''
+		}
+	}
+
+	function closeCreate() {
+		setCreateOpen(false)
+		resetCreateForm()
+	}
+
+	function closeEdit() {
+		setEditUser(null)
+		setEditAvatarFile(null)
+		setEditPreviewUrl((currentUrl) => replaceObjectUrl(currentUrl, null))
+		if (editFileInputRef.current) {
+			editFileInputRef.current.value = ''
+		}
+	}
+
+	function pickAvatarFile(fileList: FileList | null, onValid: (file: File) => void) {
+		const file = fileList?.[0]
+		if (!file) {
+			return
+		}
+		const message = validateAvatarFile(file)
+		if (message) {
+			toast.error(message)
+			return
+		}
+		onValid(file)
+	}
+
+	async function handleCreateSubmit(event: FormEvent) {
+		event.preventDefault()
+		setSaving(true)
+		setError('')
+		try {
+			const created = await createAdminUser({
+				fullName: createFullName,
+				email: createEmail,
+				password: createPassword,
+				phone: createPhone,
+				role: createRole,
+			})
+			if (createAvatarFile && created.data?.id) {
+				await uploadAdminUserAvatar(created.data.id, createAvatarFile)
+			}
+			toast.success(created.message)
+			closeCreate()
+			await loadUsers(1)
+		} catch (err) {
+			toast.error(err instanceof Error ? err.message : 'Tạo người dùng thất bại')
+		} finally {
+			setSaving(false)
+		}
 	}
 
 	async function handleEditSubmit(event: FormEvent) {
 		event.preventDefault()
 		if (!editUser) return
+		setSaving(true)
 		setError('')
 		try {
 			const response = await updateAdminUser(editUser.id, {
 				fullName: editFullName,
 				phone: editPhone,
-				avatarUrl: editAvatarUrl,
+				avatarUrl: editUser.avatarUrl ?? '',
 			})
-			toast.success(response.message)
-			setEditUser(null)
+			if (editAvatarFile) {
+				await uploadAdminUserAvatar(editUser.id, editAvatarFile)
+			}
+			toast.success(editAvatarFile ? 'Cập nhật người dùng thành công' : response.message)
+			closeEdit()
 			await loadUsers(page)
 		} catch (err) {
 			toast.error(err instanceof Error ? err.message : 'Cập nhật thất bại')
+		} finally {
+			setSaving(false)
 		}
 	}
 
@@ -125,7 +245,12 @@ export function UsersPage() {
 
 	return (
 		<section className="dx-users">
-			<h1>Quản lý người dùng</h1>
+			<div className="dx-users__toolbar">
+				<h1>Quản lý người dùng</h1>
+				<Button type="button" onClick={() => setCreateOpen(true)}>
+					Thêm người dùng
+				</Button>
+			</div>
 			<form className="dx-users__filters" onSubmit={(event) => void handleSearch(event)}>
 				<Input label="Tìm kiếm" name="q" value={q} onChange={(event) => setQ(event.target.value)} placeholder="Tên hoặc email" />
 				<Select label="Trạng thái" name="status" value={status} onChange={(event) => setStatus(event.target.value as UserStatus | '')}>
@@ -199,6 +324,54 @@ export function UsersPage() {
 				onPageChange={(nextPage) => void loadUsers(nextPage)}
 			/>
 
+			<Modal title="Thêm người dùng" open={createOpen} onClose={closeCreate}>
+				<form className="dx-users__edit" onSubmit={(event) => void handleCreateSubmit(event)}>
+					<Input label="Họ tên" name="createFullName" value={createFullName} onChange={(event) => setCreateFullName(event.target.value)} required />
+					<Input label="Email" name="createEmail" type="email" value={createEmail} onChange={(event) => setCreateEmail(event.target.value)} required />
+					<Input
+						label="Mật khẩu"
+						name="createPassword"
+						type="password"
+						value={createPassword}
+						onChange={(event) => setCreatePassword(event.target.value)}
+						minLength={8}
+						maxLength={72}
+						required
+					/>
+					<Input label="Số điện thoại" name="createPhone" value={createPhone} onChange={(event) => setCreatePhone(event.target.value)} />
+					<Select label="Vai trò" name="createRole" value={createRole} onChange={(event) => setCreateRole(event.target.value)}>
+						<option value="USER">USER</option>
+						<option value="ADMIN">ADMIN</option>
+					</Select>
+					<div className="dx-users__avatar-field">
+						<p>Ảnh đại diện</p>
+						<AvatarPreview src={createPreviewUrl} label="Ảnh đại diện mới" />
+						<p className="dx-users__hint">Tải ảnh JPEG/PNG/WEBP, tối đa 5MB. Có thể bỏ trống.</p>
+						<div className="dx-users__upload">
+							<input
+								ref={createFileInputRef}
+								className="dx-users__file"
+								type="file"
+								accept="image/jpeg,image/png,image/webp"
+								onChange={(event) => {
+									pickAvatarFile(event.target.files, (file) => {
+										setCreateAvatarFile(file)
+										setCreatePreviewUrl((currentUrl) => replaceObjectUrl(currentUrl, file))
+									})
+									event.target.value = ''
+								}}
+							/>
+							<Button type="button" variant="secondary" onClick={() => createFileInputRef.current?.click()}>
+								Chọn ảnh
+							</Button>
+						</div>
+					</div>
+					<Button type="submit" disabled={saving}>
+						{saving ? 'Đang lưu...' : 'Lưu'}
+					</Button>
+				</form>
+			</Modal>
+
 			<Modal title="Chi tiết người dùng" open={Boolean(viewUser)} onClose={() => setViewUser(null)}>
 				{viewUser && (
 					<table className="dx-users__detail-table">
@@ -216,8 +389,10 @@ export function UsersPage() {
 								<td>{viewUser.phone || '—'}</td>
 							</tr>
 							<tr>
-								<th>Avatar</th>
-								<td>{viewUser.avatarUrl || '—'}</td>
+								<th>Ảnh đại diện</th>
+								<td>
+									<AvatarPreview src={resolveMediaUrl(viewUser.avatarUrl)} label={viewUser.fullName} />
+								</td>
 							</tr>
 							<tr>
 								<th>Vai trò</th>
@@ -232,13 +407,42 @@ export function UsersPage() {
 				)}
 			</Modal>
 
-			<Modal title="Chỉnh sửa người dùng" open={Boolean(editUser)} onClose={() => setEditUser(null)}>
-				<form className="dx-users__edit" onSubmit={(event) => void handleEditSubmit(event)}>
-					<Input label="Họ tên" name="editFullName" value={editFullName} onChange={(event) => setEditFullName(event.target.value)} required />
-					<Input label="Số điện thoại" name="editPhone" value={editPhone} onChange={(event) => setEditPhone(event.target.value)} />
-					<Input label="Avatar URL" name="editAvatarUrl" value={editAvatarUrl} onChange={(event) => setEditAvatarUrl(event.target.value)} />
-					<Button type="submit">Lưu</Button>
-				</form>
+			<Modal title="Chỉnh sửa người dùng" open={Boolean(editUser)} onClose={closeEdit}>
+				{editUser && (
+					<form className="dx-users__edit" onSubmit={(event) => void handleEditSubmit(event)}>
+						<Input label="Họ tên" name="editFullName" value={editFullName} onChange={(event) => setEditFullName(event.target.value)} required />
+						<Input label="Số điện thoại" name="editPhone" value={editPhone} onChange={(event) => setEditPhone(event.target.value)} />
+						<div className="dx-users__avatar-field">
+							<p>Ảnh đại diện</p>
+							<AvatarPreview
+								src={editPreviewUrl || resolveMediaUrl(editUser.avatarUrl)}
+								label={editUser.fullName}
+							/>
+							<p className="dx-users__hint">Tải ảnh JPEG/PNG/WEBP, tối đa 5MB để thay ảnh hiện tại.</p>
+							<div className="dx-users__upload">
+								<input
+									ref={editFileInputRef}
+									className="dx-users__file"
+									type="file"
+									accept="image/jpeg,image/png,image/webp"
+									onChange={(event) => {
+										pickAvatarFile(event.target.files, (file) => {
+											setEditAvatarFile(file)
+											setEditPreviewUrl((currentUrl) => replaceObjectUrl(currentUrl, file))
+										})
+										event.target.value = ''
+									}}
+								/>
+								<Button type="button" variant="secondary" onClick={() => editFileInputRef.current?.click()}>
+									Chọn ảnh
+								</Button>
+							</div>
+						</div>
+						<Button type="submit" disabled={saving}>
+							{saving ? 'Đang lưu...' : 'Lưu'}
+						</Button>
+					</form>
+				)}
 			</Modal>
 
 			<ConfirmDialog

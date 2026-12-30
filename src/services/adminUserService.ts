@@ -1,4 +1,4 @@
-import type { AdminUserQuery, PageResponse, UpdateProfilePayload, UserProfile, UserStatus } from '../types/user'
+import type { AdminCreateUserPayload, AdminUserQuery, PageResponse, UpdateProfilePayload, UserProfile, UserStatus } from '../types/user'
 import { apiRequest } from './apiClient'
 
 export function getAdminUsers(query: AdminUserQuery) {
@@ -13,6 +13,22 @@ export function getAdminUsers(query: AdminUserQuery) {
 
 export function getAdminUser(id: number) {
 	return apiRequest<UserProfile>(`/api/admin/users/${id}`)
+}
+
+export function createAdminUser(payload: AdminCreateUserPayload) {
+	return apiRequest<UserProfile>('/api/admin/users', {
+		method: 'POST',
+		body: JSON.stringify(payload),
+	})
+}
+
+export function uploadAdminUserAvatar(id: number, file: File) {
+	const body = new FormData()
+	body.append('file', file)
+	return apiRequest<UserProfile>(`/api/admin/users/${id}/avatar`, {
+		method: 'POST',
+		body,
+	})
 }
 
 export function updateAdminUser(id: number, payload: UpdateProfilePayload) {
