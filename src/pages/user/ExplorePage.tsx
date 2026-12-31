@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Button } from '../../components/common/Button'
 import { ImagePlaceholder } from '../../components/common/ImagePlaceholder'
 import { FavoriteButton } from '../../features/favorites/FavoriteButton'
@@ -16,11 +16,14 @@ import './explore.css'
 type LoadState = 'loading' | 'success' | 'error'
 
 export function ExplorePage() {
+	const [searchParams] = useSearchParams()
+	const queryKey = searchParams.toString()
 	const [provinces, setProvinces] = useState<Province[]>([])
 	const [categories, setCategories] = useState<Category[]>([])
-	const [q, setQ] = useState('')
-	const [provinceId, setProvinceId] = useState('')
-	const [categoryId, setCategoryId] = useState('')
+	const [q, setQ] = useState(searchParams.get('q') ?? '')
+	const [provinceId, setProvinceId] = useState(searchParams.get('provinceId') ?? '')
+	const [categoryId, setCategoryId] = useState(searchParams.get('categoryId') ?? '')
+	const [appliedQuery, setAppliedQuery] = useState(queryKey)
 	const [page, setPage] = useState(1)
 	const [totalPages, setTotalPages] = useState(0)
 	const [items, setItems] = useState<DestinationSummary[]>([])
@@ -49,9 +52,29 @@ export function ExplorePage() {
 		}
 	}
 
+	if (queryKey !== appliedQuery) {
+		setAppliedQuery(queryKey)
+		setQ(searchParams.get('q') ?? '')
+		setProvinceId(searchParams.get('provinceId') ?? '')
+		setCategoryId(searchParams.get('categoryId') ?? '')
+	}
+
 	useEffect(() => {
 		let cancelled = false
-		Promise.all([getPublicProvinces(), getPublicCategories(), getPublicDestinations({ page: 1, size: 12 })])
+		const nextQ = searchParams.get('q') ?? ''
+		const nextProvinceId = searchParams.get('provinceId') ?? ''
+		const nextCategoryId = searchParams.get('categoryId') ?? ''
+		Promise.all([
+			getPublicProvinces(),
+			getPublicCategories(),
+			getPublicDestinations({
+				q: nextQ,
+				provinceId: nextProvinceId,
+				categoryId: nextCategoryId,
+				page: 1,
+				size: 12,
+			}),
+		])
 			.then(([provinceResponse, categoryResponse, destinationResponse]) => {
 				if (cancelled) return
 				setProvinces(provinceResponse.data ?? [])
@@ -69,7 +92,7 @@ export function ExplorePage() {
 		return () => {
 			cancelled = true
 		}
-	}, [])
+	}, [searchParams])
 
 	async function handleSearch(event: FormEvent) {
 		event.preventDefault()
